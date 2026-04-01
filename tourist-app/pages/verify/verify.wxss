@@ -1,0 +1,330 @@
+/* pages/verify/verify.wxss */
+
+.page {
+  min-height: 100vh;
+  background: #F5F6F7;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+/* 顶部标题栏 */
+.header-bar {
+  background: linear-gradient(135deg, #07C160, #04AA50);
+  padding: 48rpx 32rpx 32rpx;
+  color: #fff;
+}
+.header-title {
+  display: block;
+  font-size: 40rpx;
+  font-weight: bold;
+}
+.header-subtitle {
+  display: block;
+  font-size: 24rpx;
+  opacity: 0.85;
+  margin-top: 8rpx;
+}
+
+/* 扫码提示卡片 */
+.scan-tip-card {
+  margin: 24rpx;
+  background: #fff;
+  border-radius: 24rpx;
+  padding: 48rpx 32rpx 32rpx;
+  text-align: center;
+  box-shadow: 0 4rpx 20rpx rgba(0,0,0,0.06);
+}
+.scan-icon-wrap {
+  width: 140rpx;
+  height: 140rpx;
+  background: linear-gradient(135deg, #E8F5E9, #C8E6C9);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 24rpx;
+}
+.scan-icon {
+  font-size: 72rpx;
+}
+.scan-tip-title {
+  display: block;
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #1A1A1A;
+  margin-bottom: 12rpx;
+}
+.scan-tip-desc {
+  display: block;
+  font-size: 24rpx;
+  color: #999;
+  margin-bottom: 32rpx;
+}
+
+/* 核销员输入 */
+.operator-row {
+  display: flex;
+  align-items: center;
+  background: #F8F9FA;
+  border-radius: 12rpx;
+  padding: 20rpx 24rpx;
+  margin-bottom: 32rpx;
+}
+.operator-label {
+  font-size: 26rpx;
+  color: #666;
+  width: 100rpx;
+  flex-shrink: 0;
+}
+.operator-input {
+  flex: 1;
+  font-size: 28rpx;
+  text-align: left;
+}
+
+/* 扫码按钮 */
+.scan-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #07C160, #04AA50);
+  color: #fff;
+  border-radius: 50rpx;
+  padding: 28rpx 60rpx;
+  margin-bottom: 40rpx;
+  box-shadow: 0 8rpx 24rpx rgba(7, 193, 96, 0.3);
+}
+.scan-btn-icon {
+  font-size: 36rpx;
+  margin-right: 12rpx;
+}
+.scan-btn-text {
+  font-size: 32rpx;
+  font-weight: bold;
+}
+
+/* 手动输入 */
+.manual-section {
+  margin-top: 8rpx;
+}
+.manual-divider {
+  display: flex;
+  align-items: center;
+  margin-bottom: 24rpx;
+}
+.manual-divider::before,
+.manual-divider::after {
+  content: '';
+  flex: 1;
+  height: 1rpx;
+  background: #E5E5E5;
+}
+.manual-divider-text {
+  font-size: 22rpx;
+  color: #999;
+  padding: 0 24rpx;
+}
+.manual-input-row {
+  display: flex;
+  gap: 16rpx;
+}
+.manual-input {
+  flex: 1;
+  background: #F5F6F7;
+  border-radius: 12rpx;
+  padding: 20rpx 24rpx;
+  font-size: 28rpx;
+}
+.manual-btn {
+  background: #1A73E8;
+  color: #fff;
+  border-radius: 12rpx;
+  padding: 20rpx 36rpx;
+  font-size: 28rpx;
+  display: flex;
+  align-items: center;
+}
+
+/* 订单信息卡片 */
+.order-card {
+  margin: 24rpx;
+  background: #fff;
+  border-radius: 24rpx;
+  overflow: hidden;
+  box-shadow: 0 4rpx 20rpx rgba(0,0,0,0.06);
+}
+.order-card-header {
+  background: linear-gradient(135deg, #07C160, #04AA50);
+  padding: 24rpx 32rpx;
+}
+.order-card-title {
+  font-size: 30rpx;
+  font-weight: bold;
+  color: #fff;
+}
+.order-info-list {
+  padding: 8rpx 0;
+}
+.order-info-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20rpx 32rpx;
+  border-bottom: 1rpx solid #F0F0F0;
+}
+.order-info-label {
+  font-size: 26rpx;
+  color: #999;
+}
+.order-info-value {
+  font-size: 28rpx;
+  color: #333;
+  max-width: 420rpx;
+  text-align: right;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.order-info-value.strong {
+  font-weight: bold;
+  color: #1A1A1A;
+}
+.order-info-value.price {
+  font-size: 32rpx;
+  color: #F56C6C;
+  font-weight: bold;
+}
+.order-image {
+  width: 100%;
+  height: 300rpx;
+  margin-top: 8rpx;
+}
+.verify-btn {
+  background: linear-gradient(135deg, #07C160, #04AA50);
+  color: #fff;
+  text-align: center;
+  padding: 28rpx;
+  margin: 24rpx;
+  border-radius: 50rpx;
+  box-shadow: 0 8rpx 24rpx rgba(7, 193, 96, 0.3);
+}
+.verify-btn-text {
+  font-size: 34rpx;
+  font-weight: bold;
+}
+.cancel-link {
+  text-align: center;
+  padding: 16rpx;
+  font-size: 26rpx;
+  color: #999;
+  margin-bottom: 8rpx;
+}
+
+/* 状态卡片（加载/成功/失败） */
+.status-card {
+  margin: 24rpx;
+  background: #fff;
+  border-radius: 24rpx;
+  padding: 60rpx 32rpx;
+  text-align: center;
+  box-shadow: 0 4rpx 20rpx rgba(0,0,0,0.06);
+}
+.loading-icon {
+  font-size: 80rpx;
+  color: #1A73E8;
+  animation: spin 1s linear infinite;
+  margin-bottom: 16rpx;
+}
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+.loading-text {
+  font-size: 28rpx;
+  color: #666;
+}
+.result-icon {
+  font-size: 100rpx;
+  width: 140rpx;
+  height: 140rpx;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 24rpx;
+}
+.success-icon {
+  background: linear-gradient(135deg, #E8F5E9, #C8E6C9);
+  color: #07C160;
+}
+.error-icon {
+  background: linear-gradient(135deg, #FFEBEE, #FFCDD2);
+  color: #F56C6C;
+  font-size: 80rpx;
+}
+.result-title {
+  display: block;
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #1A1A1A;
+  margin-bottom: 32rpx;
+}
+.error-title {
+  color: #F56C6C;
+}
+.result-detail {
+  display: flex;
+  justify-content: space-between;
+  padding: 16rpx 0;
+  border-bottom: 1rpx solid #F0F0F0;
+  font-size: 26rpx;
+}
+.result-label {
+  color: #999;
+}
+.result-value {
+  color: #333;
+  max-width: 380rpx;
+  text-align: right;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.error-message {
+  display: block;
+  font-size: 28rpx;
+  color: #F56C6C;
+  margin-bottom: 32rpx;
+  padding: 16rpx;
+  background: #FFF5F5;
+  border-radius: 12rpx;
+}
+.error-btn-row {
+  display: flex;
+  gap: 20rpx;
+  justify-content: center;
+  margin-top: 16rpx;
+}
+.retry-btn {
+  background: linear-gradient(135deg, #07C160, #04AA50);
+  color: #fff;
+  border-radius: 50rpx;
+  padding: 24rpx 48rpx;
+  font-size: 28rpx;
+}
+.manual-entry-btn {
+  background: #F5F6F7;
+  color: #666;
+  border-radius: 50rpx;
+  padding: 24rpx 48rpx;
+  font-size: 28rpx;
+}
+.success-btn {
+  background: linear-gradient(135deg, #07C160, #04AA50);
+  color: #fff;
+  border-radius: 50rpx;
+  padding: 28rpx;
+  margin: 32rpx 24rpx 0;
+  text-align: center;
+  font-size: 30rpx;
+  font-weight: bold;
+}

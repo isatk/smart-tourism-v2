@@ -1,0 +1,1 @@
+<?php require '/www/wwwroot/tourist/framework/bootstrap.inc.php'; $c = pdo()->query("DESCRIBE `ims_users_profile`")->fetchAll(); print_r($c);

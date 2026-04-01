@@ -1,0 +1,66 @@
+<!-- pages/favorites/favorites.wxml -->
+<view class="page">
+
+  <!-- 分类 Tab -->
+  <view class="tab-bar">
+    <view
+      class="tab-item {{activeTab === item.key ? 'active' : ''}}"
+      wx:for="{{tabs}}"
+      wx:key="key"
+      bindtap="onTabChange"
+      data-tab="{{item.key}}"
+    >
+      <text class="tab-label">{{item.label}}</text>
+      <view class="tab-underline {{activeTab === item.key ? 'show' : ''}}"></view>
+    </view>
+  </view>
+
+  <!-- 加载中 -->
+  <view class="loading-view" wx:if="{{loading}}">
+    <text class="loading-text">加载中...</text>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="empty-view" wx:elif="{{!loading && favorites.length === 0}}">
+    <text class="empty-icon">❤️</text>
+    <text class="empty-title">暂无收藏</text>
+    <text class="empty-desc">快去收藏喜欢的景点、酒店和餐厅吧~</text>
+  </view>
+
+  <!-- 收藏列表 -->
+  <view class="favorites-list" wx:else>
+    <view
+      class="favorite-card"
+      wx:for="{{favorites}}"
+      wx:key="id"
+      bindtap="onItemTap"
+      data-id="{{item.itemId}}"
+      data-type="{{item.type}}"
+      data-name="{{item.name}}"
+    >
+      <image class="card-image" src="{{item.cover}}" mode="aspectFill" />
+      <view class="card-info">
+        <view class="card-name">{{item.name}}</view>
+        <view class="card-meta" wx:if="{{item.rating}}">
+          <text class="star">⭐ {{item.rating}}</text>
+        </view>
+        <view class="card-location" wx:if="{{item.location}}">
+          <text>📍 {{item.location}}</text>
+        </view>
+        <view class="card-price" wx:if="{{item.price != null}}">
+          <text class="price-text">¥{{item.price}}</text>
+          <text class="price-unit" wx:if="{{item.price > 0}}">起</text>
+        </view>
+      </view>
+      <view
+        class="remove-btn {{removingId === item.id ? 'removing' : ''}}"
+        bindtap="onRemoveFavorite"
+        data-id="{{item.id}}"
+      >
+        <text class="heart-icon" wx:if="{{removingId !== item.id}}">❤️</text>
+        <text class="heart-icon removing-icon" wx:else>⏳</text>
+      </view>
+    </view>
+  </view>
+
+</view>

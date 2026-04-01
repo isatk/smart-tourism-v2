@@ -1,0 +1,98 @@
+<!-- pages/profile/profile.wxml -->
+<view class="page">
+
+  <!-- 用户信息区 -->
+  <view class="user-section">
+    <view class="user-bg"></view>
+    <view class="user-info-row" bindtap="onEditProfile">
+      <image class="user-avatar" src="{{userInfo.avatar}}" mode="aspectFill" />
+      <view class="user-detail">
+        <text class="user-nickname">{{userInfo.nickName}}</text>
+        <view class="user-level">
+          <text>{{userInfo.levelIcon}}</text>
+          <text class="level-text">{{userInfo.level}}</text>
+        </view>
+      </view>
+      <text class="edit-btn">编辑资料 ›</text>
+    </view>
+
+    <!-- 数据统计 -->
+    <view class="stats-row">
+      <view class="stat-item">
+        <text class="stat-num">{{userStats.footprint}}</text>
+        <text class="stat-label">足迹</text>
+      </view>
+      <view class="stat-divider"></view>
+      <view class="stat-item">
+        <text class="stat-num">{{userStats.favorites}}</text>
+        <text class="stat-label">收藏</text>
+      </view>
+      <view class="stat-divider"></view>
+      <view class="stat-item">
+        <text class="stat-num">{{userStats.reviews}}</text>
+        <text class="stat-label">点评</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 订单快捷入口 -->
+  <view class="orders-section">
+    <view class="orders-header">
+      <text class="section-title">我的订单</text>
+      <view class="view-all" bindtap="onMenuTap" data-id="orders">
+        <text>查看全部</text>
+        <text class="arrow">›</text>
+      </view>
+    </view>
+    <view class="orders-status-row">
+      <view class="order-status-item" bindtap="onOrderStatusTap" data-status="pending">
+        <view class="status-icon-wrap pending">
+          <text class="status-icon-text">⏱️</text>
+        </view>
+        <text class="status-label">待支付</text>
+        <view class="status-badge" wx:if="{{orderCounts.pending > 0}}">{{orderCounts.pending}}</view>
+      </view>
+      <view class="order-status-item" bindtap="onOrderStatusTap" data-status="paid">
+        <view class="status-icon-wrap paid">
+          <text class="status-icon-text">🎟️</text>
+        </view>
+        <text class="status-label">待出行</text>
+        <view class="status-badge" wx:if="{{orderCounts.paid > 0}}">{{orderCounts.paid}}</view>
+      </view>
+      <view class="order-status-item" bindtap="onOrderStatusTap" data-status="used">
+        <view class="status-icon-wrap used">
+          <text class="status-icon-text">✅</text>
+        </view>
+        <text class="status-label">已完成</text>
+      </view>
+      <view class="order-status-item" bindtap="onOrderStatusTap" data-status="全部">
+        <view class="status-icon-wrap all">
+          <text class="status-icon-text">📋</text>
+        </view>
+        <text class="status-label">全部</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 功能菜单 -->
+  <view class="menu-section">
+    <view
+      class="menu-item"
+      wx:for="{{menuItems}}"
+      wx:key="id"
+      bindtap="onMenuTap"
+      data-id="{{item.id}}"
+    >
+      <view class="menu-left">
+        <view class="menu-icon" style="background: {{item.bgColor}};">
+          <text style="font-size: 32rpx;">{{item.icon}}</text>
+        </view>
+        <text class="menu-label">{{item.label}}</text>
+      </view>
+      <text class="menu-arrow">›</text>
+    </view>
+  </view>
+
+  <view class="bottom-placeholder safe-bottom"></view>
+
+</view>

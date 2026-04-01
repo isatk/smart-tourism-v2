@@ -1,0 +1,227 @@
+<!-- pages/tripstar/tripstar.wxml -->
+<view class="trip-planner">
+  <!-- 搜索表单 -->
+  <view class="search-section">
+    <view class="section-title">
+      <text class="icon">🗺️</text>
+      <text>AI智能旅行规划</text>
+    </view>
+    
+    <view class="form-card">
+      <view class="form-item">
+        <text class="label">目的地</text>
+        <input 
+          class="input" 
+          placeholder="请输入城市名称"
+          value="{{formData.city}}"
+          data-field="city"
+          bindinput="onFormInput"
+        />
+      </view>
+      
+      <view class="form-row">
+        <view class="form-item half">
+          <text class="label">天数</text>
+          <input 
+            class="input" 
+            type="number"
+            value="{{formData.days}}"
+            data-field="days"
+            bindinput="onFormInput"
+          />
+        </view>
+        <view class="form-item half">
+          <text class="label">人数</text>
+          <input 
+            class="input" 
+            type="number"
+            value="{{formData.travelers}}"
+            data-field="travelers"
+            bindinput="onFormInput"
+          />
+        </view>
+      </view>
+      
+      <view class="form-item">
+        <text class="label">出发日期</text>
+        <picker mode="date" value="{{formData.startDate}}" bindchange="onFormInput">
+          <view class="picker-value">
+            {{formData.startDate || '请选择日期'}}
+          </view>
+        </picker>
+      </view>
+      
+      <view class="form-item">
+        <text class="label">预算偏好</text>
+        <radio-group bindchange="onBudgetChange">
+          <view class="budget-options">
+            <label 
+              wx:for="{{budgetOptions}}" 
+              wx:key="value"
+              class="budget-option {{formData.budget === item.value ? 'active' : ''}}"
+            >
+              <radio value="{{item.value}}" checked="{{formData.budget === item.value}}"/>
+              <text>{{item.label}}</text>
+            </label>
+          </view>
+        </radio-group>
+      </view>
+      
+      <view class="form-item">
+        <text class="label">特殊需求</text>
+        <checkbox-group bindchange="onPreferenceChange">
+          <view class="preference-options">
+            <label 
+              wx:for="{{preferenceOptions}}" 
+              wx:key="value"
+              class="preference-option {{preferences.includes(item.value) ? 'active' : ''}}"
+            >
+              <checkbox value="{{item.value}}" checked="{{preferences.includes(item.value)}}"/>
+              <text>{{item.label}}</text>
+            </label>
+          </view>
+        </checkbox-group>
+      </view>
+      
+      <button class="generate-btn" bindtap="generatePlan" loading="{{loading}}">
+        🚀 开始AI规划
+      </button>
+    </view>
+  </view>
+  
+  <!-- 加载状态 -->
+  <view wx:if="{{loading}}" class="loading-section">
+    <view class="loading-card">
+      <view class="loading-icon">🤖</view>
+      <text class="loading-text">AI正在为您规划行程...</text>
+      <view class="progress-bar">
+        <view class="progress-inner" style="width: {{progress}}%"></view>
+      </view>
+      <text class="progress-text">{{progress}}%</text>
+      <view class="progress-steps">
+        <text class="{{progress >= 20 ? 'active' : ''}}">🔍 分析需求</text>
+        <text class="{{progress >= 40 ? 'active' : ''}}">🏛️ 搜索景点</text>
+        <text class="{{progress >= 60 ? 'active' : ''}}">🌤️ 查询天气</text>
+        <text class="{{progress >= 80 ? 'active' : ''}}">🏨 推荐酒店</text>
+      </view>
+    </view>
+  </view>
+  
+  <!-- 行程结果 -->
+  <view wx:if="{{tripPlan && !loading}}" class="result-section">
+    <!-- 概览 -->
+    <view class="overview-card">
+      <view class="card-header">
+        <text class="city">{{tripPlan.city}}</text>
+        <text class="days">{{tripPlan.days}}日行程</text>
+        <view class="ai-badge">🤖 AI智能推荐</view>
+      </view>
+      
+      <view class="overview-stats">
+        <view class="stat-item">
+          <text class="stat-icon">🌤️</text>
+          <view class="stat-info">
+            <text class="stat-label">天气</text>
+            <text class="stat-value">{{tripPlan.weather.weather || '晴'}}</text>
+          </view>
+        </view>
+        <view class="stat-item">
+          <text class="stat-icon">🏨</text>
+          <view class="stat-info">
+            <text class="stat-label">推荐酒店</text>
+            <text class="stat-value">{{tripPlan.hotel.name || '待定'}}</text>
+          </view>
+        </view>
+        <view class="stat-item">
+          <text class="stat-icon">💰</text>
+          <view class="stat-info">
+            <text class="stat-label">预算总计</text>
+            <text class="stat-value">¥{{tripPlan.budget.total}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+    
+    <!-- 每日行程 -->
+    <view 
+      wx:for="{{tripPlan.itinerary}}" 
+      wx:key="day"
+      class="day-card"
+    >
+      <view class="day-header">
+        <text class="day-title">📅 Day{{item.day}}</text>
+        <text class="day-date">{{item.date}}</text>
+      </view>
+      
+      <view class="day-events">
+        <view class="event-item">
+          <text class="event-icon">🌅</text>
+          <view class="event-info">
+            <text class="event-title">{{item.morning.activity}}</text>
+            <text class="event-desc">建议游览时长: {{item.morning.duration}}</text>
+          </view>
+        </view>
+        
+        <view class="event-item">
+          <text class="event-icon">🍜</text>
+          <view class="event-info">
+            <text class="event-title">{{item.lunch.restaurant}}</text>
+            <text class="event-desc">预算: ¥{{item.lunch.budget}}</text>
+          </view>
+        </view>
+        
+        <view class="event-item">
+          <text class="event-icon">🏛️</text>
+          <view class="event-info">
+            <text class="event-title">{{item.afternoon.activity}}</text>
+            <text class="event-desc">{{item.afternoon.duration}}</text>
+          </view>
+        </view>
+        
+        <view wx:if="{{item.evening.activity !== '返程'}}" class="event-item">
+          <text class="event-icon">🌙</text>
+          <view class="event-info">
+            <text class="event-title">{{item.evening.activity}}</text>
+            <text class="event-desc">住宿: {{item.evening.accommodation}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+    
+    <!-- 费用明细 -->
+    <view class="budget-card">
+      <view class="card-header">
+        <text>💰 费用明细</text>
+      </view>
+      <view class="budget-list">
+        <view class="budget-item">
+          <text>门票</text>
+          <text>¥{{tripPlan.budget.ticket}}</text>
+        </view>
+        <view class="budget-item">
+          <text>餐饮</text>
+          <text>¥{{tripPlan.budget.meal}}</text>
+        </view>
+        <view class="budget-item">
+          <text>住宿</text>
+          <text>¥{{tripPlan.budget.hotel}}</text>
+        </view>
+        <view class="budget-item">
+          <text>交通</text>
+          <text>¥{{tripPlan.budget.traffic}}</text>
+        </view>
+        <view class="budget-item total">
+          <text>总计</text>
+          <text>¥{{tripPlan.budget.total}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+  
+  <!-- AI问答入口 -->
+  <view class="ai-chat-entry" bindtap="goToAIChat">
+    <text class="chat-icon">💬</text>
+    <text class="chat-text">有疑问？问问AI助手</text>
+    <text class="chat-arrow">→</text>
+  </view>
+</view>

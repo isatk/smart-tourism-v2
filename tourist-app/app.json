@@ -1,0 +1,65 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/tripstar/tripstar",
+    "pages/tickets/tickets",
+    "pages/hotels/hotels",
+    "pages/hotels/hotel-detail/hotel-detail",
+    "pages/dining/dining",
+    "pages/dining/dining-detail/dining-detail",
+    "pages/profile/profile",
+    "pages/orders/orders",
+    "pages/verify/verify",
+    "pages/favorites/favorites/favorites",
+    "pages/ticket-wallet/ticket-wallet/ticket-wallet",
+    "pages/coupons/coupons/coupons",
+    "pages/settings/settings",
+    "pages/help/help",
+    "pages/profile-edit/profile-edit",
+    "pages/login/login",
+    "pages/order-detail/order-detail",
+    "pages/reviews/reviews"
+  ],
+  "window": {
+    "navigationBarBackgroundColor": "#ffffff",
+    "navigationBarTextStyle": "black",
+    "navigationBarTitleText": "游云南",
+    "backgroundColor": "#F8F9FA",
+    "backgroundTextStyle": "light"
+  },
+  "tabBar": {
+    "color": "#5F6368",
+    "selectedColor": "#1A73E8",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "首页",
+        "iconPath": "images/tab_home.png",
+        "selectedIconPath": "images/tab_home_active.png"
+      },
+      {
+        "pagePath": "pages/hotels/hotels",
+        "text": "酒店",
+        "iconPath": "images/tab_hotel.png",
+        "selectedIconPath": "images/tab_hotel_active.png"
+      },
+      {
+        "pagePath": "pages/dining/dining",
+        "text": "美食",
+        "iconPath": "images/tab_dining.png",
+        "selectedIconPath": "images/tab_dining_active.png"
+      },
+      {
+        "pagePath": "pages/profile/profile",
+        "text": "我的",
+        "iconPath": "images/tab_profile.png",
+        "selectedIconPath": "images/tab_profile_active.png"
+      }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}

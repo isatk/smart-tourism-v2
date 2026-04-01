@@ -1,0 +1,263 @@
+<!-- pages/ticket-wallet/ticket-wallet.wxml -->
+<view class="page">
+
+  <!-- 页面标题 -->
+  <view class="page-header">
+    <view class="page-title">电子票夹</view>
+    <view class="page-subtitle">已支付未使用的订单</view>
+  </view>
+
+  <!-- Tab切换 - 按业务类型 -->
+  <view class="tab-bar">
+    <view
+      class="tab-item {{activeTab === 'all' ? 'active' : ''}}"
+      bindtap="switchTab"
+      data-tab="all"
+    >
+      <text class="tab-text">全部</text>
+      <view class="tab-badge" wx:if="{{ticketList.length + hotelList.length + restaurantList.length > 0}}">
+        {{ticketList.length + hotelList.length + restaurantList.length}}
+      </view>
+    </view>
+    <view
+      class="tab-item {{activeTab === 'ticket' ? 'active' : ''}}"
+      bindtap="switchTab"
+      data-tab="ticket"
+    >
+      <text class="tab-icon">🏔️</text>
+      <text class="tab-text">景点</text>
+      <view class="tab-badge" wx:if="{{ticketList.length > 0}}">{{ticketList.length}}</view>
+    </view>
+    <view
+      class="tab-item {{activeTab === 'hotel' ? 'active' : ''}}"
+      bindtap="switchTab"
+      data-tab="hotel"
+    >
+      <text class="tab-icon">🏨</text>
+      <text class="tab-text">酒店</text>
+      <view class="tab-badge" wx:if="{{hotelList.length > 0}}">{{hotelList.length}}</view>
+    </view>
+    <view
+      class="tab-item {{activeTab === 'restaurant' ? 'active' : ''}}"
+      bindtap="switchTab"
+      data-tab="restaurant"
+    >
+      <text class="tab-icon">🍜</text>
+      <text class="tab-text">餐饮</text>
+      <view class="tab-badge" wx:if="{{restaurantList.length > 0}}">{{restaurantList.length}}</view>
+    </view>
+  </view>
+
+  <!-- 电子票列表 -->
+  <view class="ticket-container">
+    <!-- 空状态 -->
+    <view class="empty-state" wx:if="{{!isLoading && getCurrentList().length === 0}}">
+      <text class="empty-icon">🎫</text>
+      <text class="empty-text">{{emptyText}}</text>
+      <view class="empty-btn" bindtap="loadTickets">刷新</view>
+    </view>
+
+    <!-- 全部列表 -->
+    <view wx:if="{{activeTab === 'all'}}">
+      <!-- 景点门票 -->
+      <view wx:if="{{ticketList.length > 0}}">
+        <view class="section-title">
+          <text class="section-icon">🏔️</text>
+          <text>景点门票</text>
+        </view>
+        <view class="ticket-list">
+          <view
+            class="ticket-card"
+            wx:for="{{ticketList}}"
+            wx:key="id"
+            bindtap="onTicketTap"
+            data-ticket="{{item}}"
+          >
+            <image class="ticket-cover" src="{{item.itemImage}}" mode="aspectFill" />
+            <view class="ticket-info">
+              <view class="ticket-name">{{item.itemName}}</view>
+              <view class="ticket-type">{{item.ticketTypeName || '标准票'}}</view>
+              <view class="ticket-date">📅 {{item._formatDate}}</view>
+              <view class="ticket-status-row">
+                <view class="status-tag status-pending">待使用</view>
+                <text class="ticket-qty">×{{item.quantity || 1}}</text>
+              </view>
+            </view>
+            <view class="ticket-arrow">›</view>
+          </view>
+        </view>
+      </view>
+
+      <!-- 酒店预订 -->
+      <view wx:if="{{hotelList.length > 0}}">
+        <view class="section-title">
+          <text class="section-icon">🏨</text>
+          <text>酒店预订</text>
+        </view>
+        <view class="ticket-list">
+          <view
+            class="ticket-card"
+            wx:for="{{hotelList}}"
+            wx:key="id"
+            bindtap="onTicketTap"
+            data-ticket="{{item}}"
+          >
+            <image class="ticket-cover" src="{{item.itemImage}}" mode="aspectFill" />
+            <view class="ticket-info">
+              <view class="ticket-name">{{item.itemName}}</view>
+              <view class="ticket-type">{{item.roomTypeName || '标准房'}}</view>
+              <view class="ticket-date">📅 入住: {{item._formatDate}}</view>
+              <view class="ticket-status-row">
+                <view class="status-tag status-pending">待入住</view>
+              </view>
+            </view>
+            <view class="ticket-arrow">›</view>
+          </view>
+        </view>
+      </view>
+
+      <!-- 餐饮消费 -->
+      <view wx:if="{{restaurantList.length > 0}}">
+        <view class="section-title">
+          <text class="section-icon">🍜</text>
+          <text>餐饮消费</text>
+        </view>
+        <view class="ticket-list">
+          <view
+            class="ticket-card"
+            wx:for="{{restaurantList}}"
+            wx:key="id"
+            bindtap="onTicketTap"
+            data-ticket="{{item}}"
+          >
+            <image class="ticket-cover" src="{{item.itemImage}}" mode="aspectFill" />
+            <view class="ticket-info">
+              <view class="ticket-name">{{item.itemName}}</view>
+              <view class="ticket-type">餐饮订单</view>
+              <view class="ticket-date">📅 {{item._formatDate}}</view>
+              <view class="ticket-status-row">
+                <view class="status-tag status-pending">待消费</view>
+              </view>
+            </view>
+            <view class="ticket-arrow">›</view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 景点列表 -->
+    <view wx:if="{{activeTab === 'ticket'}}">
+      <view class="ticket-list">
+        <view
+          class="ticket-card"
+          wx:for="{{ticketList}}"
+          wx:key="id"
+          bindtap="onTicketTap"
+          data-ticket="{{item}}"
+        >
+          <image class="ticket-cover" src="{{item.itemImage}}" mode="aspectFill" />
+          <view class="ticket-info">
+            <view class="ticket-name">{{item.itemName}}</view>
+            <view class="ticket-type">{{item.ticketTypeName || '标准票'}}</view>
+            <view class="ticket-date">📅 {{item._formatDate}}</view>
+            <view class="ticket-status-row">
+              <view class="status-tag status-pending">待使用</view>
+              <text class="ticket-qty">×{{item.quantity || 1}}</text>
+            </view>
+          </view>
+          <view class="ticket-arrow">›</view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 酒店列表 -->
+    <view wx:if="{{activeTab === 'hotel'}}">
+      <view class="ticket-list">
+        <view
+          class="ticket-card"
+          wx:for="{{hotelList}}"
+          wx:key="id"
+          bindtap="onTicketTap"
+          data-ticket="{{item}}"
+        >
+          <image class="ticket-cover" src="{{item.itemImage}}" mode="aspectFill" />
+          <view class="ticket-info">
+            <view class="ticket-name">{{item.itemName}}</view>
+            <view class="ticket-type">{{item.roomTypeName || '标准房'}}</view>
+            <view class="ticket-date">📅 入住: {{item._formatDate}}</view>
+            <view class="ticket-status-row">
+              <view class="status-tag status-pending">待入住</view>
+            </view>
+          </view>
+          <view class="ticket-arrow">›</view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 餐饮列表 -->
+    <view wx:if="{{activeTab === 'restaurant'}}">
+      <view class="ticket-list">
+        <view
+          class="ticket-card"
+          wx:for="{{restaurantList}}"
+          wx:key="id"
+          bindtap="onTicketTap"
+          data-ticket="{{item}}"
+        >
+          <image class="ticket-cover" src="{{item.itemImage}}" mode="aspectFill" />
+          <view class="ticket-info">
+            <view class="ticket-name">{{item.itemName}}</view>
+            <view class="ticket-type">餐饮订单</view>
+            <view class="ticket-date">📅 {{item._formatDate}}</view>
+            <view class="ticket-status-row">
+              <view class="status-tag status-pending">待消费</view>
+            </view>
+          </view>
+          <view class="ticket-arrow">›</view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+</view>
+
+<!-- 核销码弹窗 -->
+<view class="verify-modal {{showVerifyModal ? 'show' : ''}}" wx:if="{{showVerifyModal}}">
+  <view class="verify-mask" bindtap="closeVerifyModal"></view>
+  <view class="verify-content">
+    <!-- 关闭按钮 -->
+    <view class="verify-close" bindtap="closeVerifyModal">✕</view>
+
+    <!-- 票面信息 -->
+    <view class="verify-header">
+      <image class="verify-cover" src="{{selectedTicket.itemImage}}" mode="aspectFill" />
+      <view class="verify-title">{{selectedTicket.itemName}}</view>
+      <view class="verify-type">{{selectedTicket._typeLabel}}</view>
+      <view class="verify-date">📅 {{selectedTicket._formatDate}}</view>
+    </view>
+
+    <!-- 分割线 -->
+    <view class="verify-divider">
+      <view class="divider-line"></view>
+      <text class="divider-text">出示此码核销</text>
+      <view class="divider-line"></view>
+    </view>
+
+    <!-- 核销码 -->
+    <view class="verify-code-box">
+      <text class="verify-code">{{verifyCode}}</text>
+    </view>
+
+    <!-- 二维码占位 -->
+    <view class="qr-placeholder" bindtap="previewQrCode">
+      <text class="qr-icon">📷</text>
+      <text class="qr-text">点击查看二维码</text>
+    </view>
+
+    <!-- 操作按钮 -->
+    <view class="verify-actions">
+      <view class="verify-btn-copy" bindtap="copyVerifyCode">复制核销码</view>
+      <view class="verify-btn-preview" bindtap="previewQrCode">查看二维码</view>
+    </view>
+  </view>
+</view>

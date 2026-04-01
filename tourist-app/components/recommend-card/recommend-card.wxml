@@ -1,0 +1,58 @@
+<!-- components/recommend-card/recommend-card.wxml -->
+<view class="recommend-card {{size}}" bindtap="onCardTap">
+
+  <!-- 封面图 -->
+  <view class="card-cover">
+    <image
+      class="cover-img"
+      src="{{item.coverImage || item.imageUrl}}"
+      mode="aspectFill"
+      lazy-load
+    />
+    <!-- 封面占位 -->
+    <view class="cover-placeholder" wx:if="{{!item.coverImage && !item.imageUrl}}">
+      <text class="placeholder-icon">{{typeIcon}}</text>
+    </view>
+
+    <!-- 类型标签 -->
+    <view class="type-badge" wx:if="{{type}}">
+      <text class="type-text">{{type === 'attraction' ? '景点' : type === 'hotel' ? '酒店' : '餐饮'}}</text>
+    </view>
+
+    <!-- 价格标签 -->
+    <view class="price-badge" wx:if="{{showPrice && priceText}}">
+      <text class="price-text">{{priceText}}</text>
+    </view>
+
+    <!-- 距离标签 -->
+    <view class="distance-badge" wx:if="{{showDistance && distanceText}}">
+      <text>{{distanceText}}</text>
+    </view>
+  </view>
+
+  <!-- 卡片信息 -->
+  <view class="card-info" wx:if="{{showBottom}}">
+    <!-- 标题 -->
+    <view class="info-header">
+      <text class="card-title">{{item.name}}</text>
+    </view>
+
+    <!-- 标签行 -->
+    <view class="tags-row" wx:if="{{showTags && tagsText}}">
+      <text class="tags-text">{{tagsText}}</text>
+    </view>
+
+    <!-- 底部评分+价格 -->
+    <view class="info-bottom">
+      <view class="rating-wrap" wx:if="{{showRating && ratingText}}">
+        <text class="rating-star">⭐</text>
+        <text class="rating-value">{{ratingText}}</text>
+        <text class="review-count" wx:if="{{item.reviewCount}}">{{item.reviewCount}}条点评</text>
+      </view>
+      <text class="card-price {{priceText === '免费' ? 'price-free' : ''}}" wx:if="{{showPrice && priceText}}">
+        <text class="price-symbol" wx:if="{{priceText !== '免费'}}">¥</text>{{priceText}}
+      </text>
+    </view>
+  </view>
+
+</view>

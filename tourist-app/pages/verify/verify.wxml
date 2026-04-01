@@ -1,0 +1,138 @@
+<!-- pages/verify/verify.wxml -->
+<view class="page">
+
+  <!-- 顶部标题 -->
+  <view class="header-bar">
+    <text class="header-title">扫码核销</text>
+    <text class="header-subtitle">管理员入口</text>
+  </view>
+
+  <!-- 扫码入口提示 -->
+  <view class="scan-tip-card" wx:if="{{showTip && verifyStatus === 'idle'}}">
+    <view class="scan-icon-wrap">
+      <text class="scan-icon">📱</text>
+    </view>
+    <text class="scan-tip-title">点击下方按钮扫描订单二维码</text>
+    <text class="scan-tip-desc">请使用核销员账号登录后扫描</text>
+
+    <!-- 核销员名称输入 -->
+    <view class="operator-row">
+      <text class="operator-label">核销员</text>
+      <input class="operator-input" placeholder="请输入核销员名称" bindinput="onOperatorNameInput" value="{{operatorName}}" />
+    </view>
+
+    <!-- 扫码按钮 -->
+    <view class="scan-btn" bindtap="onScanTap">
+      <text class="scan-btn-icon">⊕</text>
+      <text class="scan-btn-text">扫描二维码</text>
+    </view>
+
+    <!-- 手动输入 -->
+    <view class="manual-section">
+      <view class="manual-divider"><text class="manual-divider-text">或手动输入核销码</text></view>
+      <view class="manual-input-row">
+        <input class="manual-input" placeholder="请输入核销码" bindinput="onManualInput" value="{{verifyCode}}" />
+        <view class="manual-btn" bindtap="onManualVerify">验证</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 订单信息确认 -->
+  <view class="order-card" wx:if="{{orderInfo && verifyStatus === 'idle'}}">
+    <view class="order-card-header">
+      <text class="order-card-title">📋 订单信息确认</text>
+    </view>
+    <view class="order-info-list">
+      <view class="order-info-item">
+        <text class="order-info-label">订单号</text>
+        <text class="order-info-value">{{orderInfo.orderNo}}</text>
+      </view>
+      <view class="order-info-item">
+        <text class="order-info-label">商品名称</text>
+        <text class="order-info-value strong">{{orderInfo.itemName}}</text>
+      </view>
+      <view class="order-info-item">
+        <text class="order-info-label">购买数量</text>
+        <text class="order-info-value">× {{orderInfo.quantity}}</text>
+      </view>
+      <view class="order-info-item">
+        <text class="order-info-label">实付金额</text>
+        <text class="order-info-value price">¥{{orderInfo.actualPrice}}</text>
+      </view>
+      <view class="order-info-item" wx:if="{{orderInfo.contactName}}">
+        <text class="order-info-label">联系人</text>
+        <text class="order-info-value">{{orderInfo.contactName}}</text>
+      </view>
+      <view class="order-info-item" wx:if="{{orderInfo.contactPhone}}">
+        <text class="order-info-label">联系电话</text>
+        <text class="order-info-value">{{orderInfo.contactPhone}}</text>
+      </view>
+      <view class="order-info-item" wx:if="{{orderInfo.visitDate}}">
+        <text class="order-info-label">游玩日期</text>
+        <text class="order-info-value">{{orderInfo.visitDate}}</text>
+      </view>
+      <view class="order-info-item" wx:if="{{orderInfo.userNickname}}">
+        <text class="order-info-label">用户</text>
+        <text class="order-info-value">{{orderInfo.userNickname}}</text>
+      </view>
+    </view>
+
+    <!-- 商品图片 -->
+    <image wx:if="{{orderInfo.itemImage}}" class="order-image" src="{{orderInfo.itemImage}}" mode="aspectFill" />
+
+    <!-- 核销按钮 -->
+    <view class="verify-btn" bindtap="onVerify">
+      <text class="verify-btn-text">确认核销 ✓</text>
+    </view>
+
+    <!-- 取消 -->
+    <view class="cancel-link" bindtap="onRetry">重新扫码</view>
+  </view>
+
+  <!-- 加载中 -->
+  <view class="status-card loading-card" wx:if="{{verifyStatus === 'loading'}}">
+    <view class="loading-icon">⟳</view>
+    <text class="loading-text">处理中...</text>
+  </view>
+
+  <!-- 核销成功 -->
+  <view class="status-card success-card" wx:if="{{verifyStatus === 'success'}}">
+    <view class="result-icon success-icon">✓</view>
+    <text class="result-title">核销成功</text>
+    <view class="result-detail">
+      <text class="result-label">订单号</text>
+      <text class="result-value">{{verifyResult.orderNo}}</text>
+    </view>
+    <view class="result-detail">
+      <text class="result-label">商品</text>
+      <text class="result-value">{{verifyResult.itemName}}</text>
+    </view>
+    <view class="result-detail">
+      <text class="result-label">核销时间</text>
+      <text class="result-value">{{verifyResult.verifyTime}}</text>
+    </view>
+    <view class="result-detail">
+      <text class="result-label">核销员</text>
+      <text class="result-value">{{verifyResult.operator}}</text>
+    </view>
+    <view class="success-btn" bindtap="onContinueScan">
+      <text>继续扫码核销</text>
+    </view>
+  </view>
+
+  <!-- 核销失败 -->
+  <view class="status-card error-card" wx:if="{{verifyStatus === 'error'}}">
+    <view class="result-icon error-icon">✕</view>
+    <text class="result-title error-title">核销失败</text>
+    <text class="error-message">{{errorMessage}}</text>
+    <view class="error-btn-row">
+      <view class="retry-btn" bindtap="onRetry">
+        <text>重新扫码</text>
+      </view>
+      <view class="manual-entry-btn" bindtap="onManualEntry">
+        <text>手动输入</text>
+      </view>
+    </view>
+  </view>
+
+</view>

@@ -1,0 +1,136 @@
+{
+  "collections": [
+    {
+      "name": "users",
+      "description": "用户表",
+      "fields": [
+        { "name": "openid",        "type": "string",  "description": "微信 openid" },
+        { "name": "nickName",      "type": "string",  "description": "昵称" },
+        { "name": "avatarUrl",     "type": "string",  "description": "头像 URL" },
+        { "name": "gender",        "type": "number",  "description": "性别 0未知 1男 2女" },
+        { "name": "phone",         "type": "string",  "description": "手机号（加密存储）" },
+        { "name": "points",       "type": "number",  "description": "积分" },
+        { "name": "level",         "type": "string",  "description": "会员等级" },
+        { "name": "createdAt",    "type": "number",  "description": "注册时间戳" },
+        { "name": "updatedAt",    "type": "number",  "description": "更新时间戳" }
+      ],
+      "indexes": [
+        { "name": "idx_openid",  "fields": ["openid"], "unique": true },
+        { "name": "idx_phone",    "fields": ["phone"] }
+      ]
+    },
+    {
+      "name": "spots",
+      "description": "景区景点表",
+      "fields": [
+        { "name": "name",          "type": "string",  "description": "景区名称" },
+        { "name": "cover",        "type": "string",  "description": "封面图 URL" },
+        { "name": "images",       "type": "array",   "description": "图片列表" },
+        { "name": "description",  "type": "string",  "description": "简介" },
+        { "name": "location",     "type": "geo",     "description": "地理坐标 {type:'Point', coordinates:[lng, lat]}" },
+        { "name": "address",      "type": "string",  "description": "地址" },
+        { "name": "city",          "type": "string",  "description": "所在城市" },
+        { "name": "category",     "type": "string",  "description": "景区分类" },
+        { "name": "tags",         "type": "array",   "description": "标签" },
+        { "name": "rating",       "type": "number",  "description": "评分 0-5" },
+        { "name": "price",        "type": "number",  "description": "门票价格（元）" },
+        { "name": "openHours",    "type": "string",  "description": "开放时间" },
+        { "name": "status",       "type": "string",  "description": "状态：open/closed/maintenance" },
+        { "name": "createdAt",    "type": "number",  "description": "创建时间戳" },
+        { "name": "updatedAt",    "type": "number",  "description": "更新时间戳" }
+      ],
+      "indexes": [
+        { "name": "idx_location", "fields": ["location"], "type": "2dsphere" },
+        { "name": "idx_city",     "fields": ["city", "status"] },
+        { "name": "idx_category", "fields": ["category"] }
+      ]
+    },
+    {
+      "name": "tickets",
+      "description": "门票/票种表",
+      "fields": [
+        { "name": "spotId",       "type": "string",  "description": "所属景区 ID" },
+        { "name": "name",         "type": "string",  "description": "票种名称" },
+        { "name": "type",         "type": "string",  "description": "类型：adult/child/elder/student" },
+        { "name": "price",        "type": "number",  "description": "价格（元）" },
+        { "name": "stock",        "type": "number",  "description": "库存 -1=不限量" },
+        { "name": "validDays",    "type": "number",  "description": "有效天数" },
+        { "name": "status",       "type": "string",  "description": "状态 on/off" },
+        { "name": "createdAt",    "type": "number" }
+      ],
+      "indexes": [
+        { "name": "idx_spot", "fields": ["spotId", "status"] }
+      ]
+    },
+    {
+      "name": "orders",
+      "description": "订单表",
+      "fields": [
+        { "name": "orderNo",      "type": "string",  "description": "订单号" },
+        { "name": "userId",        "type": "string",  "description": "用户 openid" },
+        { "name": "spotId",       "type": "string",  "description": "景区 ID" },
+        { "name": "ticketId",     "type": "string",  "description": "票种 ID" },
+        { "name": "quantity",     "type": "number",  "description": "数量" },
+        { "name": "totalFee",     "type": "number",  "description": "总金额（分）" },
+        { "name": "status",       "type": "string",  "description": "pending/paid/used/cancelled/refunded" },
+        { "name": "payTime",      "type": "number",  "description": "支付时间戳" },
+        { "name": "visitDate",    "type": "string",  "description": "游玩日期 YYYY-MM-DD" },
+        { "name": "code",         "type": "string",  "description": "核销码" },
+        { "name": "createdAt",    "type": "number" },
+        { "name": "updatedAt",    "type": "number" }
+      ],
+      "indexes": [
+        { "name": "idx_user",     "fields": ["userId", "status"] },
+        { "name": "idx_orderNo",  "fields": ["orderNo"], "unique": true },
+        { "name": "idx_code",     "fields": ["code"] }
+      ]
+    },
+    {
+      "name": "comments",
+      "description": "用户评论表",
+      "fields": [
+        { "name": "spotId",       "type": "string",  "description": "景区 ID" },
+        { "name": "userId",       "type": "string",  "description": "用户 openid" },
+        { "name": "userName",     "type": "string",  "description": "用户昵称" },
+        { "name": "userAvatar",   "type": "string",  "description": "用户头像" },
+        { "name": "rating",       "type": "number",  "description": "评分 1-5" },
+        { "name": "content",      "type": "string",  "description": "评论内容" },
+        { "name": "images",       "type": "array",   "description": "用户上传图片" },
+        { "name": "likes",        "type": "number",  "description": "点赞数" },
+        { "name": "status",       "type": "string",  "description": "状态 pending/published/hidden" },
+        { "name": "createdAt",    "type": "number" }
+      ],
+      "indexes": [
+        { "name": "idx_spot",     "fields": ["spotId", "status"] },
+        { "name": "idx_user",     "fields": ["userId"] }
+      ]
+    },
+    {
+      "name": "favorites",
+      "description": "用户收藏表",
+      "fields": [
+        { "name": "userId",       "type": "string",  "description": "用户 openid" },
+        { "name": "spotId",       "type": "string",  "description": "景区 ID" },
+        { "name": "createdAt",    "type": "number" }
+      ],
+      "indexes": [
+        { "name": "idx_user_spot", "fields": ["userId", "spotId"], "unique": true }
+      ]
+    },
+    {
+      "name": "announcements",
+      "description": "系统公告/通知表",
+      "fields": [
+        { "name": "title",       "type": "string" },
+        { "name": "content",     "type": "string" },
+        { "name": "type",         "type": "string",  "description": "notice/activity/system" },
+        { "name": "status",       "type": "string",  "description": "draft/published" },
+        { "name": "publishedAt", "type": "number" },
+        { "name": "createdAt",    "type": "number" }
+      ],
+      "indexes": [
+        { "name": "idx_status_date", "fields": ["status", "publishedAt"] }
+      ]
+    }
+  ]
+}

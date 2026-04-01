@@ -1,0 +1,43 @@
+{
+  "read": true,
+  "edit": false,
+  "rules": {
+    "users": {
+      "read": true,
+      "write": false,
+      "validate": "doc.openid == auth.openid"
+    },
+    "spots": {
+      "read": true,
+      "write": false
+    },
+    "tickets": {
+      "read": true,
+      "write": false
+    },
+    "orders": {
+      "read": "doc.userId == auth.openid",
+      "write": false,
+      "validate": "doc.userId == auth.openid"
+    },
+    "comments": {
+      "read": true,
+      "write": "doc.userId == auth.openid",
+      "validate": "doc.userId == auth.openid && doc.status == 'published'"
+    },
+    "favorites": {
+      "read": "doc.userId == auth.openid",
+      "write": "doc.userId == auth.openid",
+      "validate": "doc.userId == auth.openid"
+    },
+    "announcements": {
+      "read": "doc.status == 'published'",
+      "write": false
+    }
+  },
+  "sensitiveFields": {
+    "users": ["phone", "openid"],
+    "orders": ["openid"]
+  },
+  "_comment": "auth.openid 可在 cloud.database() 中通过 context.auth 获取。敏感字段勿在客户端直接读写。"
+}

@@ -1,0 +1,228 @@
+<!-- pages/tickets/tickets.wxml -->
+<!-- 列表模式（无detail时显示） -->
+<view class="page" wx:if="{{!detail && list.length > 0}}">
+  <view class="page-title">景点列表</view>
+  <view class="list-view">
+    <view class="list-card" wx:for="{{list}}" wx:key="id" bindtap="onAttractionTap" data-id="{{item.id}}">
+      <image class="list-image" src="{{item.imageUrl}}" mode="aspectFill" />
+      <view class="list-info">
+        <view class="list-name">{{item.name}}</view>
+        <view class="list-meta">⭐ {{item.rating}} | {{item.reviewCount}}+点评</view>
+        <view class="list-location">📍 {{item.location}}</view>
+        <view class="list-price">¥{{item.price}} 起</view>
+      </view>
+    </view>
+  </view>
+</view>
+
+<!-- 详情模式（有detail时显示） -->
+<view class="page" wx:if="{{detail}}">
+
+  <!-- 顶部图片轮播 -->
+  <view class="image-section">
+    <swiper class="detail-swiper" indicator-dots indicator-color="rgba(255,255,255,0.5)" indicator-active-color="#ffffff" bindchange="onBannerChange">
+      <swiper-item wx:for="{{detail.images}}" wx:key="index">
+        <image class="detail-image" src="{{item}}" mode="aspectFill" />
+      </swiper-item>
+    </swiper>
+    <view class="image-indicator">{{currentImageIndex + 1}}/{{detail.images.length}}</view>
+    <!-- 透明导航栏 -->
+    <view class="nav-bar">
+      <view class="nav-back" bindtap="navigateBack">‹</view>
+      <text class="nav-title">{{detail.name}}</text>
+      <view class="nav-share">↗</view>
+    </view>
+  </view>
+
+  <!-- 基本信息 -->
+  <view class="info-section">
+    <view class="attraction-name">{{detail.name}}</view>
+    <view class="attraction-meta-row">
+      <text class="rating">⭐ {{detail.rating}}</text>
+      <text class="review-count">{{detail.reviewCount}}+点评</text>
+      <text class="location">📍 {{detail.location}}</text>
+    </view>
+  </view>
+
+  <!-- 快速操作 -->
+  <view class="quick-actions">
+    <view class="action-item">
+      <text class="action-icon">❤️</text>
+      <text class="action-label">收藏</text>
+    </view>
+    <view class="action-item">
+      <text class="action-icon">🗺️</text>
+      <text class="action-label">导航</text>
+    </view>
+    <view class="action-item">
+      <text class="action-icon">📞</text>
+      <text class="action-label">电话</text>
+    </view>
+    <view class="action-item">
+      <text class="action-icon">↗</text>
+      <text class="action-label">分享</text>
+    </view>
+  </view>
+
+  <!-- 简介 -->
+  <view class="intro-section card">
+    <view class="intro-header" bindtap="toggleIntro">
+      <text class="section-title">景区介绍</text>
+      <text class="toggle-icon {{introOpen ? '▲' : '▼'}}"></text>
+    </view>
+    <view class="intro-content {{introOpen ? 'open' : ''}}">
+      <text class="intro-text">{{detail.description}}</text>
+    </view>
+    <view class="tips-row">
+      <text class="tip-tag" wx:for="{{detail.tips}}" wx:key="index">💡 {{item}}</text>
+    </view>
+  </view>
+
+  <!-- 开放时间 & 门票 -->
+  <view class="open-time-section card">
+    <view class="open-time-row">
+      <text class="ot-icon">🕐</text>
+      <text class="ot-label">开放时间</text>
+      <text class="ot-value">{{detail.openTime}}</text>
+    </view>
+  </view>
+
+  <!-- 票种选择 -->
+  <view class="ticket-section">
+    <view class="section-title-row">
+      <text class="section-title">选择票种</text>
+    </view>
+    <view class="ticket-list">
+      <view
+        class="ticket-item {{selectedTicketId === item.id ? 'selected' : ''}}"
+        wx:for="{{ticketTypes}}"
+        wx:key="id"
+        bindtap="selectTicket"
+        data-id="{{item.id}}"
+      >
+        <view class="ticket-radio">
+          <view class="radio-circle {{selectedTicketId === item.id ? 'checked' : ''}}"></view>
+        </view>
+        <view class="ticket-content">
+          <view class="ticket-name-row">
+            <text class="ticket-name">{{item.name}}</text>
+            <text class="ticket-price">¥{{item.price}}</text>
+          </view>
+          <text class="ticket-desc">{{item.desc}}</text>
+          <text class="ticket-stock">剩余 {{item.stock}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 数量选择 -->
+    <view class="quantity-row" wx:if="{{selectedTicket}}">
+      <text class="qty-label">购买数量</text>
+      <view class="qty-control">
+        <view class="qty-btn {{quantity <= 1 ? 'disabled' : ''}}" bindtap="onQuantityChange" data-delta="{{-1}}">−</view>
+        <text class="qty-num">{{quantity}}</text>
+        <view class="qty-btn {{quantity >= 10 ? 'disabled' : ''}}" bindtap="onQuantityChange" data-delta="{{1}}">+</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 预订信息 -->
+  <view class="booking-section">
+    <view class="section-title-row">
+      <text class="section-title">预订信息</text>
+    </view>
+
+    <!-- 游玩日期 -->
+    <view class="form-item" bindtap="showDatePickerModal">
+      <text class="form-label">游玩日期</text>
+      <view class="form-value">
+        <text class="date-value">{{visitDate}}</text>
+        <text class="arrow-icon">›</text>
+      </view>
+    </view>
+
+    <!-- 联系人 -->
+    <view class="form-item">
+      <text class="form-label">联系人姓名</text>
+      <input class="form-input" placeholder="请输入姓名" bindinput="onNameInput" value="{{name}}" />
+    </view>
+
+    <!-- 手机号 -->
+    <view class="form-item">
+      <text class="form-label">手机号码</text>
+      <input class="form-input" type="number" maxlength="11" placeholder="请输入手机号" bindinput="onPhoneInput" value="{{phone}}" />
+    </view>
+
+    <!-- 身份证 -->
+    <view class="form-item">
+      <text class="form-label">身份证号</text>
+      <input class="form-input" type="idcard" maxlength="18" placeholder="请输入身份证号码(选填)" bindinput="onIdCardInput" value="{{idCard}}" />
+    </view>
+
+    <!-- 协议 -->
+    <view class="policy-row">
+      <checkbox-group bindchange="onPolicyChange">
+        <label class="policy-label">
+          <checkbox value="agree" color="#1A73E8" />
+          <text class="policy-text">我已阅读并同意<text class="link">《景区预订协议》</text></text>
+        </label>
+      </checkbox-group>
+    </view>
+  </view>
+
+  <!-- 价格明细 -->
+  <view class="price-section" wx:if="{{selectedTicket}}">
+    <view class="price-row">
+      <text class="price-label">{{selectedTicket.name}} × {{quantity}}</text>
+      <text class="price-value">¥{{selectedTicket.price * quantity}}</text>
+    </view>
+    <view class="price-total-row">
+      <text class="total-label">合计</text>
+      <text class="total-price">¥{{selectedTicket.price * quantity}}</text>
+    </view>
+  </view>
+
+  <!-- 底部悬浮栏 -->
+  <view class="bottom-bar safe-bottom">
+    <view class="bottom-bar-inner">
+      <view class="total-info">
+        <text class="total-label-small">合计</text>
+        <text class="total-price-large" wx:if="{{selectedTicket}}">¥{{selectedTicket.price * quantity}}</text>
+        <text class="total-price-large" wx:else>请选择票种</text>
+      </view>
+      <view class="submit-btn {{orderReady ? '' : 'disabled'}}" bindtap="submitOrder">提交订单</view>
+    </view>
+  </view>
+
+  <!-- 日期选择弹窗 -->
+  <view class="date-picker-modal {{showDatePicker ? 'show' : ''}}" wx:if="{{showDatePicker}}">
+    <view class="picker-mask" bindtap="closeDatePicker"></view>
+    <view class="picker-content">
+      <view class="picker-header">
+        <text class="picker-cancel" bindtap="closeDatePicker">取消</text>
+        <text class="picker-title">选择游玩日期</text>
+        <text class="picker-confirm" bindtap="closeDatePicker">确定</text>
+      </view>
+      <view class="calendar-header">
+        <text class="cal-nav" bindtap="onMonthPrev">‹</text>
+        <text class="cal-month">{{currentYear}}年{{currentMonth}}月</text>
+        <text class="cal-nav" bindtap="onMonthNext">›</text>
+      </view>
+      <view class="calendar-weekdays">
+        <text wx:for="{{['日','一','二','三','四','五','六']}}" wx:key="index">{{item}}</text>
+      </view>
+      <view class="calendar-grid">
+        <view
+          class="cal-day {{item.disabled ? 'disabled' : ''}} {{item.isSelected ? 'selected' : ''}}"
+          wx:for="{{calendarDays}}"
+          wx:key="index"
+          bindtap="onDayTap"
+          data-day="{{item.day}}"
+          data-disabled="{{item.disabled}}"
+        >
+          <text>{{item.day}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+</view>

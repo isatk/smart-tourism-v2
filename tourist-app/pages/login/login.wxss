@@ -1,0 +1,250 @@
+/* pages/login/login.wxss */
+.page {
+  min-height: 100vh;
+  background: linear-gradient(180deg, #E3F2FD 0%, #F8F9FA 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+/* 背景装饰 */
+.bg-decoration {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  pointer-events: none;
+}
+
+.circle {
+  position: absolute;
+  border-radius: 50%;
+  opacity: 0.1;
+}
+
+.circle-1 {
+  width: 400rpx;
+  height: 400rpx;
+  background: #1A73E8;
+  top: -100rpx;
+  right: -100rpx;
+}
+
+.circle-2 {
+  width: 300rpx;
+  height: 300rpx;
+  background: #00A86B;
+  top: 300rpx;
+  left: -150rpx;
+}
+
+.circle-3 {
+  width: 200rpx;
+  height: 200rpx;
+  background: #FF6B35;
+  bottom: 100rpx;
+  right: -50rpx;
+}
+
+/* Logo区域 */
+.logo-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 120rpx;
+  padding-bottom: 60rpx;
+}
+
+.logo-wrapper {
+  width: 160rpx;
+  height: 160rpx;
+  background: linear-gradient(135deg, #1A73E8, #00A86B);
+  border-radius: 40rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8rpx 32rpx rgba(26, 115, 232, 0.3);
+}
+
+.logo-icon {
+  font-size: 80rpx;
+}
+
+.app-name {
+  font-size: 48rpx;
+  font-weight: 700;
+  color: #202124;
+  margin-top: 24rpx;
+}
+
+.app-slogan {
+  font-size: 28rpx;
+  color: #9AA0A6;
+  margin-top: 8rpx;
+}
+
+/* 表单区域 */
+.form-section {
+  margin: 0 48rpx;
+  padding: 48rpx 40rpx;
+  background: #fff;
+  border-radius: 24rpx;
+  box-shadow: 0 4rpx 24rpx rgba(0, 0, 0, 0.08);
+}
+
+.input-group {
+  margin-bottom: 32rpx;
+}
+
+.input-label {
+  font-size: 28rpx;
+  color: #5F6368;
+  margin-bottom: 12rpx;
+}
+
+.input-field {
+  height: 88rpx;
+  background: #F8F9FA;
+  border-radius: 16rpx;
+  padding: 0 24rpx;
+  font-size: 30rpx;
+  color: #202124;
+}
+
+.input-placeholder {
+  color: #9AA0A6;
+}
+
+/* 用户协议 */
+.terms-row {
+  margin-bottom: 32rpx;
+}
+
+.terms-label {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.terms-text {
+  font-size: 24rpx;
+  color: #9AA0A6;
+}
+
+.terms-link {
+  font-size: 24rpx;
+  color: #1A73E8;
+}
+
+/* 主按钮 */
+.primary-btn {
+  height: 96rpx;
+  border-radius: 48rpx;
+  font-size: 32rpx;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  margin-bottom: 32rpx;
+}
+
+.primary-btn::after {
+  border: none;
+}
+
+.login-btn {
+  background: linear-gradient(135deg, #1A73E8, #00A86B);
+  color: #fff;
+}
+
+.register-btn {
+  background: linear-gradient(135deg, #FF6B35, #F7931E);
+  color: #fff;
+}
+
+/* 分割线 */
+.divider {
+  display: flex;
+  align-items: center;
+  margin-bottom: 32rpx;
+}
+
+.divider-line {
+  flex: 1;
+  height: 1rpx;
+  background: #E0E0E0;
+}
+
+.divider-text {
+  font-size: 24rpx;
+  color: #9AA0A6;
+  padding: 0 24rpx;
+}
+
+/* 微信登录 */
+.wechat-btn {
+  height: 88rpx;
+  background: #07C160;
+  border-radius: 44rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  margin-bottom: 32rpx;
+}
+
+.wechat-btn::after {
+  border: none;
+}
+
+.wechat-icon {
+  font-size: 40rpx;
+  margin-right: 8rpx;
+}
+
+.wechat-text {
+  font-size: 28rpx;
+  color: #fff;
+  font-weight: 500;
+}
+
+/* 切换 */
+.toggle-section {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.toggle-text {
+  font-size: 26rpx;
+  color: #9AA0A6;
+}
+
+.toggle-link {
+  font-size: 26rpx;
+  color: #1A73E8;
+  margin-left: 8rpx;
+}
+
+/* 底部版权 */
+.footer {
+  position: absolute;
+  bottom: 40rpx;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.footer-text {
+  font-size: 22rpx;
+  color: #9AA0A6;
+}
+
+.footer-link {
+  font-size: 22rpx;
+  color: #1A73E8;
+}

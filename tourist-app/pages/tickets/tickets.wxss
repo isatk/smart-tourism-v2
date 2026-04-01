@@ -1,0 +1,693 @@
+/* pages/tickets/tickets.wxss */
+
+.page {
+  background: #F8F9FA;
+  padding-bottom: 140rpx;
+}
+
+/* 列表模式样式 */
+.page-title {
+  font-size: 36rpx;
+  font-weight: bold;
+  padding: 30rpx;
+  background: #fff;
+  border-bottom: 1rpx solid #eee;
+}
+
+.list-view {
+  padding: 20rpx;
+}
+
+.list-card {
+  display: flex;
+  background: #fff;
+  border-radius: 16rpx;
+  margin-bottom: 20rpx;
+  padding: 20rpx;
+  box-shadow: 0 2rpx 10rpx rgba(0,0,0,0.05);
+}
+
+.list-image {
+  width: 200rpx;
+  height: 160rpx;
+  border-radius: 12rpx;
+  flex-shrink: 0;
+}
+
+.list-info {
+  flex: 1;
+  margin-left: 20rpx;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.list-name {
+  font-size: 30rpx;
+  font-weight: bold;
+  color: #333;
+}
+
+.list-meta {
+  font-size: 24rpx;
+  color: #666;
+}
+
+.list-location {
+  font-size: 24rpx;
+  color: #999;
+}
+
+.list-price {
+  font-size: 28rpx;
+  color: #E53935;
+  font-weight: bold;
+}
+
+/* 图片轮播 */
+.image-section {
+  position: relative;
+}
+
+.detail-swiper {
+  width: 100%;
+  height: 500rpx;
+}
+
+.detail-image {
+  width: 100%;
+  height: 100%;
+}
+
+.image-indicator {
+  position: absolute;
+  bottom: 24rpx;
+  right: 24rpx;
+  background: rgba(0,0,0,0.5);
+  color: #fff;
+  font-size: 24rpx;
+  padding: 6rpx 16rpx;
+  border-radius: 20rpx;
+}
+
+/* 透明导航栏 */
+.nav-bar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 88rpx;
+  display: flex;
+  align-items: center;
+  padding-top: 40rpx;
+  padding-left: 16rpx;
+  padding-right: 16rpx;
+}
+
+.nav-back {
+  width: 64rpx;
+  height: 64rpx;
+  background: rgba(0,0,0,0.3);
+  border-radius: 50%;
+  color: #fff;
+  font-size: 40rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+
+.nav-title {
+  flex: 1;
+  text-align: center;
+  color: #fff;
+  font-size: 32rpx;
+  font-weight: 600;
+}
+
+.nav-share {
+  width: 64rpx;
+  height: 64rpx;
+  background: rgba(0,0,0,0.3);
+  border-radius: 50%;
+  color: #fff;
+  font-size: 32rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* 信息区 */
+.info-section {
+  background: #fff;
+  padding: 24rpx;
+}
+
+.attraction-name {
+  font-size: 40rpx;
+  font-weight: 700;
+  color: #202124;
+  margin-bottom: 12rpx;
+}
+
+.attraction-meta-row {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  flex-wrap: wrap;
+}
+
+.rating {
+  color: #FF9800;
+  font-size: 26rpx;
+}
+
+.review-count, .location {
+  color: #5F6368;
+  font-size: 26rpx;
+}
+
+/* 快速操作 */
+.quick-actions {
+  background: #fff;
+  display: flex;
+  justify-content: space-around;
+  padding: 24rpx 0;
+  border-top: 1rpx solid #F0F0F0;
+}
+
+.action-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8rpx;
+}
+
+.action-icon {
+  font-size: 40rpx;
+}
+
+.action-label {
+  font-size: 24rpx;
+  color: #5F6368;
+}
+
+/* 通用卡片 */
+.card {
+  background: #fff;
+  margin: 16rpx 0;
+  padding: 24rpx;
+}
+
+.intro-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16rpx;
+}
+
+.section-title {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #202124;
+}
+
+.toggle-icon {
+  color: #5F6368;
+  font-size: 24rpx;
+}
+
+.intro-content {
+  max-height: 120rpx;
+  overflow: hidden;
+  transition: all 0.3s;
+}
+
+.intro-content.open {
+  max-height: 500rpx;
+}
+
+.intro-text {
+  font-size: 28rpx;
+  color: #5F6368;
+  line-height: 1.6;
+}
+
+.tips-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12rpx;
+  margin-top: 16rpx;
+}
+
+.tip-tag {
+  font-size: 24rpx;
+  color: #5F6368;
+  background: #F8F9FA;
+  padding: 6rpx 16rpx;
+  border-radius: 8rpx;
+}
+
+/* 开放时间 */
+.open-time-section {
+  background: #fff;
+  margin: 0;
+  padding: 24rpx;
+}
+
+.open-time-row {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+}
+
+.ot-icon { font-size: 32rpx; }
+.ot-label { font-size: 28rpx; color: #5F6368; }
+.ot-value { font-size: 28rpx; color: #202124; font-weight: 500; }
+
+/* 票种选择 */
+.ticket-section {
+  background: #fff;
+  margin: 16rpx 0;
+  padding: 24rpx;
+}
+
+.section-title-row {
+  margin-bottom: 20rpx;
+}
+
+.ticket-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+}
+
+.ticket-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 16rpx;
+  padding: 20rpx;
+  border: 2rpx solid #E0E0E0;
+  border-radius: 12rpx;
+  transition: all 0.2s;
+}
+
+.ticket-item.selected {
+  border-color: #1A73E8;
+  background: #F0F4FF;
+}
+
+.ticket-radio {
+  padding-top: 4rpx;
+}
+
+.radio-circle {
+  width: 36rpx;
+  height: 36rpx;
+  border: 3rpx solid #E0E0E0;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.radio-circle.checked {
+  border-color: #1A73E8;
+  background: #1A73E8;
+}
+
+.radio-circle.checked::after {
+  content: '';
+  width: 14rpx;
+  height: 14rpx;
+  background: #fff;
+  border-radius: 50%;
+}
+
+.ticket-content {
+  flex: 1;
+}
+
+.ticket-name-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6rpx;
+}
+
+.ticket-name {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #202124;
+}
+
+.ticket-price {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #E53935;
+}
+
+.ticket-desc {
+  display: block;
+  font-size: 24rpx;
+  color: #5F6368;
+  margin-bottom: 4rpx;
+}
+
+.ticket-stock {
+  font-size: 24rpx;
+  color: #00A86B;
+}
+
+/* 数量选择 */
+.quantity-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 20rpx;
+  padding-top: 20rpx;
+  border-top: 1rpx solid #F0F0F0;
+}
+
+.qty-label {
+  font-size: 30rpx;
+  color: #202124;
+}
+
+.qty-control {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+}
+
+.qty-btn {
+  width: 56rpx;
+  height: 56rpx;
+  border-radius: 50%;
+  background: #F0F0F0;
+  color: #202124;
+  font-size: 36rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 300;
+}
+
+.qty-btn.disabled {
+  opacity: 0.4;
+}
+
+.qty-num {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #202124;
+  min-width: 40rpx;
+  text-align: center;
+}
+
+/* 预订信息 */
+.booking-section {
+  background: #fff;
+  margin: 16rpx 0;
+  padding: 24rpx;
+}
+
+.form-item {
+  display: flex;
+  align-items: center;
+  padding: 24rpx 0;
+  border-bottom: 1rpx solid #F0F0F0;
+}
+
+.form-item:last-of-type {
+  border-bottom: none;
+}
+
+.form-label {
+  font-size: 30rpx;
+  color: #202124;
+  width: 180rpx;
+}
+
+.form-value {
+  flex: 1;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+}
+
+.date-value {
+  font-size: 30rpx;
+  color: #202124;
+}
+
+.arrow-icon {
+  font-size: 32rpx;
+  color: #5F6368;
+  margin-left: 8rpx;
+}
+
+.form-input {
+  flex: 1;
+  font-size: 30rpx;
+  color: #202124;
+  text-align: right;
+}
+
+.policy-row {
+  padding-top: 20rpx;
+}
+
+.policy-label {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+}
+
+.policy-text {
+  font-size: 26rpx;
+  color: #5F6368;
+}
+
+.link {
+  color: #1A73E8;
+}
+
+/* 价格明细 */
+.price-section {
+  background: #fff;
+  margin: 16rpx 0;
+  padding: 24rpx;
+}
+
+.price-row {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 12rpx;
+}
+
+.price-label {
+  font-size: 28rpx;
+  color: #5F6368;
+}
+
+.price-value {
+  font-size: 28rpx;
+  color: #5F6368;
+}
+
+.price-total-row {
+  display: flex;
+  justify-content: space-between;
+  padding-top: 16rpx;
+  border-top: 1rpx solid #F0F0F0;
+}
+
+.total-label {
+  font-size: 30rpx;
+  color: #202124;
+  font-weight: 600;
+}
+
+.total-price {
+  font-size: 36rpx;
+  font-weight: 700;
+  color: #E53935;
+}
+
+/* 底部悬浮栏 */
+.bottom-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: #fff;
+  border-top: 1rpx solid #E0E0E0;
+  z-index: 100;
+  padding-bottom: constant(safe-area-inset-bottom);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+.bottom-bar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16rpx 24rpx;
+  padding-bottom: calc(16rpx + env(safe-area-inset-bottom));
+}
+
+.total-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4rpx;
+}
+
+.total-label-small {
+  font-size: 24rpx;
+  color: #5F6368;
+}
+
+.total-price-large {
+  font-size: 40rpx;
+  font-weight: 700;
+  color: #E53935;
+}
+
+.submit-btn {
+  height: 88rpx;
+  padding: 0 60rpx;
+  background: linear-gradient(135deg, #1A73E8 0%, #00A86B 100%);
+  color: #fff;
+  font-size: 32rpx;
+  font-weight: 600;
+  border-radius: 44rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.submit-btn.disabled {
+  opacity: 0.5;
+}
+
+/* 日期选择弹窗 */
+.date-picker-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 200;
+  display: flex;
+  align-items: flex-end;
+  transition: all 0.3s;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.date-picker-modal.show {
+  opacity: 1;
+  pointer-events: all;
+}
+
+.picker-mask {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0,0,0,0.5);
+}
+
+.picker-content {
+  position: relative;
+  width: 100%;
+  background: #fff;
+  border-radius: 24rpx 24rpx 0 0;
+  padding-bottom: env(safe-area-inset-bottom);
+  transform: translateY(100%);
+  transition: transform 0.3s;
+}
+
+.date-picker-modal.show .picker-content {
+  transform: translateY(0);
+}
+
+.picker-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24rpx 32rpx;
+  border-bottom: 1rpx solid #F0F0F0;
+}
+
+.picker-cancel {
+  font-size: 28rpx;
+  color: #5F6368;
+}
+
+.picker-title {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #202124;
+}
+
+.picker-confirm {
+  font-size: 28rpx;
+  color: #1A73E8;
+  font-weight: 600;
+}
+
+.calendar-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24rpx 32rpx;
+}
+
+.cal-nav {
+  font-size: 48rpx;
+  color: #1A73E8;
+  padding: 0 16rpx;
+}
+
+.cal-month {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #202124;
+}
+
+.calendar-weekdays {
+  display: flex;
+  padding: 0 16rpx;
+}
+
+.calendar-weekdays text {
+  flex: 1;
+  text-align: center;
+  font-size: 26rpx;
+  color: #9AA0A6;
+  padding: 12rpx 0;
+}
+
+.calendar-grid {
+  display: flex;
+  flex-wrap: wrap;
+  padding: 0 16rpx 32rpx;
+}
+
+.cal-day {
+  width: 14.28%;
+  text-align: center;
+  padding: 12rpx 0;
+  font-size: 30rpx;
+  color: #202124;
+  box-sizing: border-box;
+}
+
+.cal-day.disabled {
+  color: #D0D0D0;
+}
+
+.cal-day.selected {
+  color: #fff;
+  background: #1A73E8;
+  border-radius: 50%;
+}

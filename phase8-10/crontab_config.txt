@@ -1,0 +1,38 @@
+# MySQL 数据库定时任务配置
+# 安装方法: crontab mysql_crontab.txt
+
+# ==================== 备份相关 ====================
+# 每天凌晨2点执行全量备份
+0 2 * * * /data/backup/scripts/full_backup.sh >> /var/log/mysql_backup.log 2>&1
+
+# 每小时执行增量备份
+0 * * * * /data/backup/scripts/incremental_backup.sh >> /var/log/mysql_incr_backup.log 2>&1
+
+# 每10分钟执行 binlog 备份
+*/10 * * * * /data/backup/scripts/binlog_backup.sh >> /var/log/mysql_binlog_sync.log 2>&1
+
+# 每天凌晨3点执行备份清理
+0 3 * * * /data/backup/scripts/backup_rotation.sh >> /var/log/mysql_backup_rotation.log 2>&1
+
+# ==================== 监控相关 ====================
+# 每5分钟检查慢查询
+*/5 * * * * /data/monitoring/scripts/slow_query_monitor.sh >> /var/log/slow_query_alert.log 2>&1
+
+# 每5分钟检查连接数
+*/5 * * * * /data/monitoring/scripts/connection_monitor.sh >> /var/log/connection_alert.log 2>&1
+
+# 每30分钟检查表空间
+*/30 * * * * /data/monitoring/scripts/tablespace_monitor.sh >> /var/log/tablespace_alert.log 2>&1
+
+# 每小时检查死锁
+0 * * * * /data/monitoring/scripts/deadlock_monitor.sh >> /var/log/deadlock_alert.log 2>&1
+
+# 每5分钟检查主从复制延迟
+*/5 * * * * /data/monitoring/scripts/monitor_replication.sh >> /var/log/replication_alert.log 2>&1
+
+# 每天早上9点发送综合健康报告
+0 9 * * * /data/monitoring/scripts/health_check.sh >> /var/log/health_check.log 2>&1
+
+# ==================== 恢复演练 ====================
+# 每月第一个星期日凌晨3点执行恢复演练
+0 3 * * 0 [ $(date +\%d) -le 7 ] && /data/backup/scripts/restore_drill.sh >> /var/log/restore_drill.log 2>&1

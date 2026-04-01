@@ -1,0 +1,97 @@
+<!-- pages/login/login.wxml -->
+<view class="page">
+  <!-- 背景装饰 -->
+  <view class="bg-decoration">
+    <view class="circle circle-1"></view>
+    <view class="circle circle-2"></view>
+    <view class="circle circle-3"></view>
+  </view>
+
+  <!-- Logo区域 -->
+  <view class="logo-section">
+    <view class="logo-wrapper">
+      <text class="logo-icon">🚌</text>
+    </view>
+    <text class="app-name">游云南</text>
+    <text class="app-slogan">发现云南之美</text>
+  </view>
+
+  <!-- 表单区域 -->
+  <view class="form-section">
+    <!-- 手机号 -->
+    <view class="input-group">
+      <view class="input-label">手机号</view>
+      <input
+        class="input-field"
+        type="number"
+        maxlength="11"
+        placeholder="请输入手机号"
+        placeholder-class="input-placeholder"
+        value="{{phone}}"
+        bindinput="onPhoneInput"
+      />
+    </view>
+
+    <!-- 密码 -->
+    <view class="input-group">
+      <view class="input-label">密码</view>
+      <input
+        class="input-field"
+        password
+        placeholder="{{isLogin ? '请输入密码' : '设置密码(至少6位)'}}"
+        placeholder-class="input-placeholder"
+        value="{{password}}"
+        bindinput="onPasswordInput"
+      />
+    </view>
+
+    <!-- 用户协议 (注册时显示) -->
+    <view class="terms-row" wx:if="{{!isLogin}}">
+      <checkbox-group bindchange="onAgreeChange">
+        <label class="terms-label">
+          <checkbox value="agree" color="#1A73E8"/>
+          <text class="terms-text">我已阅读并同意</text>
+          <text class="terms-link">《用户协议》</text>
+          <text class="terms-text">和</text>
+          <text class="terms-link">《隐私政策》</text>
+        </label>
+      </checkbox-group>
+    </view>
+
+    <!-- 登录/注册按钮 -->
+    <button
+      class="primary-btn {{isLogin ? 'login-btn' : 'register-btn'}}"
+      bindtap="{{isLogin ? 'handleLogin' : 'handleRegister'}}"
+      loading="{{loading}}"
+    >
+      {{isLogin ? '登 录' : '注 册'}}
+    </button>
+
+    <!-- 分割线 -->
+    <view class="divider">
+      <view class="divider-line"></view>
+      <text class="divider-text">其他方式</text>
+      <view class="divider-line"></view>
+    </view>
+
+    <!-- 微信登录 -->
+    <button class="wechat-btn" bindtap="handleWechatLogin">
+      <text class="wechat-icon">微信</text>
+      <text class="wechat-text">微信一键登录</text>
+    </button>
+
+    <!-- 切换登录/注册 -->
+    <view class="toggle-section">
+      <text class="toggle-text">{{isLogin ? '还没有账号？' : '已有账号？'}}</text>
+      <text class="toggle-link" bindtap="toggleMode">{{isLogin ? '立即注册' : '立即登录'}}</text>
+    </view>
+  </view>
+
+  <!-- 底部版权 -->
+  <view class="footer">
+    <text class="footer-text">登录即表示同意</text>
+    <text class="footer-link">《用户协议》</text>
+    <text class="footer-text">和</text>
+    <text class="footer-link">《隐私政策》</text>
+  </view>
+</view>

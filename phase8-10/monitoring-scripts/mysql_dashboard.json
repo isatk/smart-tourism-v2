@@ -1,0 +1,99 @@
+{
+  "dashboard": {
+    "title": "MySQL 数据库监控面板",
+    "tags": ["mysql", "database", "weiqing"],
+    "timezone": "Asia/Shanghai",
+    "panels": [
+      {
+        "title": "QPS (每秒查询数)",
+        "type": "graph",
+        "gridPos": {"x": 0, "y": 0, "w": 12, "h": 8},
+        "targets": [
+          {"expr": "rate(mysql_global_status_questions[1m])", "legendFormat": "QPS"}
+        ]
+      },
+      {
+        "title": "连接数",
+        "type": "graph",
+        "gridPos": {"x": 12, "y": 0, "w": 12, "h": 8},
+        "targets": [
+          {"expr": "mysql_global_status_threads_connected", "legendFormat": "已连接"},
+          {"expr": "mysql_global_variables_max_connections", "legendFormat": "最大连接"}
+        ]
+      },
+      {
+        "title": "InnoDB缓冲池使用率",
+        "type": "gauge",
+        "gridPos": {"x": 0, "y": 8, "w": 6, "h": 6},
+        "targets": [
+          {"expr": "(1 - (mysql innodb_buffer_pool_pages_free / mysql innodb_buffer_pool_pages_total)) * 100"}
+        ],
+        "fieldConfig": {
+          "defaults": {
+            "unit": "percent",
+            "thresholds": {
+              "mode": "absolute",
+              "steps": [
+                {"value": 0, "color": "green"},
+                {"value": 70, "color": "yellow"},
+                {"value": 85, "color": "red"}
+              ]
+            }
+          }
+        }
+      },
+      {
+        "title": "缓冲池命中率",
+        "type": "gauge",
+        "gridPos": {"x": 6, "y": 8, "w": 6, "h": 6},
+        "targets": [
+          {"expr": "(1 - (mysql innodb_buffer_pool_reads / mysql innodb_buffer_pool_read_requests)) * 100"}
+        ]
+      },
+      {
+        "title": "主从复制延迟",
+        "type": "graph",
+        "gridPos": {"x": 12, "y": 8, "w": 12, "h": 8},
+        "targets": [
+          {"expr": "mysql_slave_status_seconds_behind_master", "legendFormat": "延迟(秒)"}
+        ]
+      },
+      {
+        "title": "慢查询数量",
+        "type": "stat",
+        "gridPos": {"x": 0, "y": 14, "w": 6, "h": 4},
+        "targets": [
+          {"expr": "mysql_global_status_slow_queries"}
+        ]
+      },
+      {
+        "title": "查询响应时间分布",
+        "type": "heatmap",
+        "gridPos": {"x": 6, "y": 14, "w": 18, "h": 8},
+        "targets": [
+          {"expr": "histogram_quantile(0.95, rate(mysql_query_duration_seconds_bucket[5m]))"}
+        ]
+      },
+      {
+        "title": "临时表和文件排序",
+        "type": "graph",
+        "gridPos": {"x": 0, "y": 18, "w": 12, "h": 8},
+        "targets": [
+          {"expr": "rate(mysql_global_status_created_tmp_tables[5m])", "legendFormat": "临时表"},
+          {"expr": "rate(mysql_global_status_created_tmp_disk_tables[5m])", "legendFormat": "磁盘临时表"}
+        ]
+      },
+      {
+        "title": "表锁统计",
+        "type": "graph",
+        "gridPos": {"x": 12, "y": 18, "w": 12, "h": 8},
+        "targets": [
+          {"expr": "rate(mysql_global_status_table_locks_waited[5m])", "legendFormat": "锁等待"},
+          {"expr": "rate(mysql_global_status_table_locks_immediate[5m])", "legendFormat": "立即释放"}
+        ]
+      }
+    ],
+    "refresh": "30s",
+    "time": {"from": "now-6h", "to": "now"}
+  }
+}

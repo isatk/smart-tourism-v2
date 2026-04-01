@@ -1,0 +1,61 @@
+<!-- pages/profile-edit/profile-edit.wxml -->
+<view class="page">
+  <!-- 头像 -->
+  <view class="avatar-section">
+    <view class="avatar-wrapper">
+      <button class="avatar-btn" open-type="chooseAvatar" bindchooseavatar="onChooseAvatar">
+        <image class="avatar-img" src="{{avatar}}" mode="aspectFill" />
+        <view class="avatar-edit">
+          <text class="avatar-edit-icon">📷</text>
+        </view>
+      </button>
+    </view>
+    <text class="avatar-hint">点击更换头像</text>
+  </view>
+
+  <!-- 表单 -->
+  <view class="form-section">
+    <!-- 昵称 -->
+    <view class="form-item">
+      <text class="form-label">昵称</text>
+      <input
+        class="form-input"
+        type="nickname"
+        placeholder="请输入昵称"
+        value="{{nickName}}"
+        maxlength="20"
+        bindinput="onNickNameInput"
+      />
+    </view>
+
+    <!-- 性别 -->
+    <view class="form-item">
+      <text class="form-label">性别</text>
+      <picker
+        mode="selector"
+        range="{{genders}}"
+        value="{{genderIndex}}"
+        bindchange="onGenderChange"
+      >
+        <view class="form-picker">
+          <text class="form-value">{{gender}}</text>
+          <text class="picker-arrow">›</text>
+        </view>
+      </picker>
+    </view>
+
+    <!-- 手机号 -->
+    <view class="form-item">
+      <text class="form-label">手机号</text>
+      <view class="form-value-static">
+        <text>{{phone}}</text>
+        <text class="lock-icon">🔒</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 保存按钮 -->
+  <view class="save-section">
+    <button class="save-btn" bindtap="onSave">保存</button>
+  </view>
+</view>

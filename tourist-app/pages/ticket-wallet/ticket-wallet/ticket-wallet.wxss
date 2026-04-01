@@ -1,0 +1,406 @@
+/* pages/ticket-wallet/ticket-wallet.wxss */
+
+.page {
+  background: #F5F6F8;
+  min-height: 100vh;
+  padding-bottom: 40rpx;
+}
+
+/* 页面头部 */
+.page-header {
+  background: linear-gradient(135deg, #1A73E8, #4DA3FF);
+  padding: 40rpx 32rpx 60rpx;
+  color: #fff;
+}
+
+.page-title {
+  font-size: 40rpx;
+  font-weight: bold;
+}
+
+.page-subtitle {
+  font-size: 24rpx;
+  opacity: 0.8;
+  margin-top: 8rpx;
+}
+
+/* Tab栏 */
+.tab-bar {
+  display: flex;
+  background: #fff;
+  padding: 0 20rpx;
+  margin: -30rpx 24rpx 0;
+  border-radius: 16rpx;
+  box-shadow: 0 4rpx 20rpx rgba(0,0,0,0.08);
+  position: relative;
+  z-index: 10;
+}
+
+.tab-item {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 28rpx 0;
+  font-size: 28rpx;
+  color: #5F6368;
+  position: relative;
+  transition: all 0.2s;
+}
+
+.tab-item.active {
+  color: #1A73E8;
+  font-weight: bold;
+}
+
+.tab-item.active::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 48rpx;
+  height: 6rpx;
+  background: #1A73E8;
+  border-radius: 3rpx;
+}
+
+.tab-text {
+  font-size: 28rpx;
+}
+
+.tab-badge {
+  background: #F44336;
+  color: #fff;
+  font-size: 20rpx;
+  padding: 2rpx 10rpx;
+  border-radius: 20rpx;
+  margin-left: 8rpx;
+  min-width: 32rpx;
+  text-align: center;
+}
+
+/* 电子票列表 */
+.ticket-list {
+  padding: 24rpx;
+}
+
+/* 电子票卡片 */
+.ticket-card {
+  display: flex;
+  background: #fff;
+  border-radius: 16rpx;
+  margin-bottom: 20rpx;
+  padding: 24rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0,0,0,0.06);
+  align-items: center;
+  position: relative;
+  transition: all 0.2s;
+}
+
+.ticket-card:active {
+  background: #F8F9FA;
+  transform: scale(0.98);
+}
+
+.ticket-card-used {
+  opacity: 0.7;
+  filter: grayscale(30%);
+}
+
+.ticket-card-expired {
+  opacity: 0.5;
+  filter: grayscale(60%);
+}
+
+.ticket-cover {
+  width: 140rpx;
+  height: 140rpx;
+  border-radius: 12rpx;
+  flex-shrink: 0;
+}
+
+.ticket-info {
+  flex: 1;
+  margin-left: 20rpx;
+  display: flex;
+  flex-direction: column;
+  gap: 8rpx;
+}
+
+.ticket-name {
+  font-size: 30rpx;
+  font-weight: bold;
+  color: #202124;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 380rpx;
+}
+
+.ticket-type {
+  font-size: 24rpx;
+  color: #5F6368;
+}
+
+.ticket-date {
+  font-size: 24rpx;
+  color: #9AA0A6;
+}
+
+.ticket-status-row {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  margin-top: 4rpx;
+}
+
+.ticket-qty {
+  font-size: 24rpx;
+  color: #9AA0A6;
+}
+
+/* 状态标签 */
+.status-tag {
+  font-size: 22rpx;
+  padding: 4rpx 14rpx;
+  border-radius: 20rpx;
+  font-weight: 500;
+}
+
+.status-pending {
+  background: #E8F0FE;
+  color: #1A73E8;
+}
+
+.status-used {
+  background: #E6F4EA;
+  color: #34A853;
+}
+
+.status-expired {
+  background: #F1F3F4;
+  color: #9AA0A6;
+}
+
+.ticket-arrow {
+  font-size: 40rpx;
+  color: #DADCE0;
+  padding-left: 16rpx;
+  position: absolute;
+  right: 24rpx;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+/* 空状态 */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 120rpx 0;
+}
+
+.empty-icon {
+  font-size: 100rpx;
+  margin-bottom: 24rpx;
+}
+
+.empty-text {
+  font-size: 28rpx;
+  color: #9AA0A6;
+  margin-bottom: 32rpx;
+}
+
+.empty-btn {
+  background: #1A73E8;
+  color: #fff;
+  font-size: 26rpx;
+  padding: 16rpx 48rpx;
+  border-radius: 40rpx;
+}
+
+/* ===================== 核销码弹窗 ===================== */
+.verify-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1000;
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.verify-modal.show {
+  visibility: visible;
+  opacity: 1;
+}
+
+.verify-mask {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0,0,0,0.65);
+}
+
+.verify-content {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: #fff;
+  border-radius: 32rpx 32rpx 0 0;
+  padding: 0 0 env(safe-area-inset-bottom);
+  transform: translateY(100%);
+  transition: transform 0.35s cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+.verify-modal.show .verify-content {
+  transform: translateY(0);
+}
+
+.verify-close {
+  position: absolute;
+  top: 24rpx;
+  right: 32rpx;
+  font-size: 36rpx;
+  color: #9AA0A6;
+  z-index: 10;
+  width: 60rpx;
+  height: 60rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* 弹窗头部 */
+.verify-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 40rpx 32rpx 24rpx;
+}
+
+.verify-cover {
+  width: 160rpx;
+  height: 160rpx;
+  border-radius: 16rpx;
+  margin-bottom: 20rpx;
+}
+
+.verify-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #202124;
+  text-align: center;
+}
+
+.verify-type {
+  font-size: 24rpx;
+  color: #5F6368;
+  margin-top: 8rpx;
+}
+
+.verify-date {
+  font-size: 24rpx;
+  color: #9AA0A6;
+  margin-top: 8rpx;
+}
+
+/* 分割线 */
+.verify-divider {
+  display: flex;
+  align-items: center;
+  padding: 0 40rpx;
+  margin: 16rpx 0;
+}
+
+.divider-line {
+  flex: 1;
+  height: 1rpx;
+  background: #E8EAED;
+}
+
+.divider-text {
+  font-size: 24rpx;
+  color: #9AA0A6;
+  padding: 0 20rpx;
+  white-space: nowrap;
+}
+
+/* 核销码 */
+.verify-code-box {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 24rpx 32rpx;
+  background: #F8F9FA;
+  border-radius: 16rpx;
+  padding: 24rpx;
+  border: 2rpx dashed #DADCE0;
+}
+
+.verify-code {
+  font-size: 40rpx;
+  font-weight: bold;
+  color: #1A73E8;
+  letter-spacing: 4rpx;
+  font-family: 'Courier New', monospace;
+}
+
+/* 二维码占位 */
+.qr-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin: 0 32rpx 24rpx;
+  background: #F8F9FA;
+  border-radius: 16rpx;
+  height: 260rpx;
+}
+
+.qr-icon {
+  font-size: 80rpx;
+  margin-bottom: 12rpx;
+}
+
+.qr-text {
+  font-size: 24rpx;
+  color: #9AA0A6;
+}
+
+/* 操作按钮 */
+.verify-actions {
+  display: flex;
+  gap: 20rpx;
+  padding: 16rpx 32rpx 40rpx;
+}
+
+.verify-btn-copy,
+.verify-btn-preview {
+  flex: 1;
+  height: 88rpx;
+  border-radius: 44rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 30rpx;
+  font-weight: bold;
+}
+
+.verify-btn-copy {
+  background: #fff;
+  color: #1A73E8;
+  border: 2rpx solid #1A73E8;
+}
+
+.verify-btn-preview {
+  background: #1A73E8;
+  color: #fff;
+}

@@ -1,0 +1,92 @@
+<!-- pages/hotels/hotels.wxml -->
+<view class="page">
+
+  <!-- 搜索栏 -->
+  <view class="search-bar">
+    <view class="search-wrap">
+      <text class="icon">🔍</text>
+      <input class="search-input" placeholder="搜索酒店名称或位置" bindinput="onSearchInput" value="{{searchKeyword}}" />
+    </view>
+  </view>
+
+  <!-- 筛选栏 -->
+  <view class="filter-bar">
+    <!-- 档次筛选 -->
+    <view class="filter-tabs">
+      <text
+        class="filter-tab {{filterIndex === index ? 'active' : ''}}"
+        wx:for="{{filters}}"
+        wx:key="index"
+        bindtap="onFilterChange"
+        data-index="{{index}}"
+      >{{item}}</text>
+    </view>
+    <!-- 排序 -->
+    <view class="sort-wrap">
+      <picker mode="selector" range="{{sorts}}" bindchange="onSortChange" value="{{sortIndex}}">
+        <view class="sort-btn">
+          <text>{{sorts[sortIndex]}}</text>
+          <text class="sort-arrow">▾</text>
+        </view>
+      </picker>
+    </view>
+  </view>
+
+  <!-- 酒店列表 -->
+  <view class="hotel-list" wx:if="{{!loading}}">
+    <view
+      class="hotel-card"
+      wx:for="{{filteredHotels}}"
+      wx:key="id"
+      bindtap="onHotelTap"
+      data-id="{{item.id}}"
+    >
+      <image class="hotel-img" src="{{item.imageUrl}}" mode="aspectFill" />
+      <view class="hotel-tags">
+        <text class="tag tag-hot" wx:if="{{item.star === 5}}">豪华</text>
+        <text class="tag" wx:if="{{item.tags[0]}}">{{item.tags[0]}}</text>
+      </view>
+      <view class="hotel-content">
+        <view class="hotel-name-row">
+          <text class="hotel-name">{{item.name}}</text>
+          <view class="star-row">
+            <text class="star-text">{{item.star}}星</text>
+          </view>
+        </view>
+        <view class="hotel-location">
+          <text class="location-icon">📍</text>
+          <text class="location-text">{{item.location}}</text>
+        </view>
+        <view class="hotel-facilities">
+          <text class="facility-tag" wx:for="{{item.facilities}}" wx:key="index" wx:for-item="fac">{{fac}}</text>
+        </view>
+        <view class="hotel-bottom">
+          <view class="hotel-rating">
+            <text class="rating-score">⭐ {{item.rating}}</text>
+            <text class="rating-count">{{item.reviewCount}}条点评</text>
+          </view>
+          <view class="hotel-price-wrap">
+            <text class="price-symbol">¥</text>
+            <text class="price-num">{{item.price}}</text>
+            <text class="price-unit">/晚</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 空状态 -->
+    <view class="empty-state" wx:if="{{filteredHotels.length === 0}}">
+      <text class="empty-icon">🏨</text>
+      <text class="empty-title">暂无酒店</text>
+      <text class="empty-desc">换个筛选条件试试吧</text>
+    </view>
+  </view>
+
+  <!-- loading -->
+  <view class="loading-state" wx:if="{{loading}}">
+    <text>加载中...</text>
+  </view>
+
+  <view class="bottom-placeholder safe-bottom"></view>
+
+</view>

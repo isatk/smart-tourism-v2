@@ -1,0 +1,124 @@
+<!-- pages/ai-chat/ai-chat/ai-chat.wxml -->
+<view class="ai-chat-page">
+
+  <!-- 历史记录侧边栏 -->
+  <view class="history-overlay {{showHistory ? 'show' : ''}}" bindtap="onToggleHistory"></view>
+  <view class="history-panel {{showHistory ? 'show' : ''}}">
+    <view class="history-header">
+      <text class="history-title">对话历史</text>
+      <view class="history-actions">
+        <text class="icon-btn" bindtap="onNewChat">✏️ 新对话</text>
+        <text class="icon-btn close-btn" bindtap="onToggleHistory">✕</text>
+      </view>
+    </view>
+    <scroll-view class="history-list" scroll-y>
+      <view
+        class="history-item"
+        wx:for="{{historyList}}"
+        wx:key="id"
+        bindtap="onHistoryItemTap"
+        data-id="{{item.id}}"
+      >
+        <text class="history-item-title">{{item.title}}</text>
+        <text class="history-item-time">{{item.updateTime}}</text>
+      </view>
+      <view class="history-empty" wx:if="{{historyList.length === 0}}">
+        <text>暂无历史记录</text>
+      </view>
+    </scroll-view>
+  </view>
+
+  <!-- 聊天消息区域 -->
+  <scroll-view
+    class="chat-messages"
+    scroll-y
+    scroll-top="{{scrollTop}}"
+    scroll-with-animation
+    enhanced
+  >
+    <!-- 消息列表 -->
+    <view
+      class="message-item {{msg.role}}"
+      wx:for="{{messages}}"
+      wx:key="id"
+    >
+      <!-- AI消息头像 -->
+      <view class="msg-avatar ai-avatar" wx:if="{{msg.role === 'ai'}}">
+        <text>🤖</text>
+      </view>
+
+      <!-- 消息内容 -->
+      <view class="msg-content-wrap">
+        <view class="msg-bubble {{msg.role}}">
+          <text class="msg-text">{{msg.content}}</text>
+        </view>
+        <text class="msg-time">{{msg.time}}</text>
+      </view>
+
+      <!-- 用户消息头像 -->
+      <view class="msg-avatar user-avatar" wx:if="{{msg.role === 'user'}}">
+        <text>👤</text>
+      </view>
+    </view>
+
+    <!-- AI正在输入指示器 -->
+    <view class="message-item ai typing-indicator" wx:if="{{isAiTyping}}">
+      <view class="msg-avatar ai-avatar">
+        <text>🤖</text>
+      </view>
+      <view class="msg-content-wrap">
+        <view class="msg-bubble ai typing">
+          <view class="typing-dots">
+            <view class="dot"></view>
+            <view class="dot"></view>
+            <view class="dot"></view>
+          </view>
+        </view>
+        <text class="msg-time">对方正在输入...</text>
+      </view>
+    </view>
+
+    <!-- 快捷问题（欢迎消息后显示） -->
+    <view class="quick-questions" wx:if="{{messages.length === 1}}">
+      <text class="quick-title">试试这样问：</text>
+      <view class="quick-list">
+        <view
+          class="quick-item"
+          wx:for="{{quickQuestions}}"
+          wx:key="index"
+          bindtap="onQuickQuestion"
+          data-question="{{item}}"
+        >
+          <text>{{item}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 底部占位 -->
+    <view class="bottom-spacer"></view>
+  </scroll-view>
+
+  <!-- 输入区域 -->
+  <view class="chat-input-area safe-bottom">
+    <view class="history-btn" bindtap="onToggleHistory">
+      <text>📜</text>
+    </view>
+    <view class="input-wrap">
+      <input
+        class="chat-input"
+        type="text"
+        placeholder="输入您想了解的问题..."
+        placeholder-class="input-placeholder"
+        value="{{inputValue}}"
+        bindinput="onInputChange"
+        bindconfirm="onSendMessage"
+        confirm-type="send"
+        maxlength="500"
+      />
+    </view>
+    <view class="send-btn {{inputValue.trim() ? 'active' : ''}}" bindtap="onSendMessage">
+      <text>➤</text>
+    </view>
+  </view>
+
+</view>

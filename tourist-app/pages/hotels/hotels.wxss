@@ -1,0 +1,249 @@
+/* pages/hotels/hotels.wxss */
+
+.page {
+  background: #F8F9FA;
+  min-height: 100vh;
+}
+
+/* 搜索栏 */
+.search-bar {
+  background: linear-gradient(135deg, #1A73E8 0%, #00A86B 100%);
+  padding: 16rpx 24rpx 20rpx;
+}
+
+.search-wrap {
+  display: flex;
+  align-items: center;
+  height: 76rpx;
+  background: rgba(255,255,255,0.95);
+  border-radius: 38rpx;
+  padding: 0 24rpx;
+}
+
+.icon {
+  font-size: 28rpx;
+  margin-right: 12rpx;
+  opacity: 0.6;
+}
+
+.search-input {
+  flex: 1;
+  font-size: 28rpx;
+  color: #202124;
+}
+
+/* 筛选栏 */
+.filter-bar {
+  background: #fff;
+  display: flex;
+  align-items: center;
+  padding: 16rpx 24rpx;
+  border-bottom: 1rpx solid #F0F0F0;
+}
+
+.filter-tabs {
+  flex: 1;
+  display: flex;
+  gap: 32rpx;
+}
+
+.filter-tab {
+  font-size: 28rpx;
+  color: #5F6368;
+  padding-bottom: 8rpx;
+  border-bottom: 3rpx solid transparent;
+  transition: all 0.2s;
+}
+
+.filter-tab.active {
+  color: #1A73E8;
+  border-bottom-color: #1A73E8;
+  font-weight: 600;
+}
+
+.sort-wrap {
+  flex-shrink: 0;
+}
+
+.sort-btn {
+  display: flex;
+  align-items: center;
+  gap: 6rpx;
+  font-size: 28rpx;
+  color: #5F6368;
+  padding: 8rpx 16rpx;
+  background: #F8F9FA;
+  border-radius: 20rpx;
+}
+
+.sort-arrow {
+  font-size: 22rpx;
+}
+
+/* 酒店列表 */
+.hotel-list {
+  padding: 16rpx 24rpx;
+}
+
+.hotel-card {
+  background: #fff;
+  border-radius: 16rpx;
+  overflow: hidden;
+  margin-bottom: 20rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0,0,0,0.08);
+}
+
+.hotel-img {
+  width: 100%;
+  height: 320rpx;
+  position: relative;
+}
+
+.hotel-tags {
+  position: absolute;
+  top: 12rpx;
+  left: 12rpx;
+  display: flex;
+  gap: 8rpx;
+}
+
+.hotel-content {
+  padding: 20rpx;
+}
+
+.hotel-name-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 8rpx;
+}
+
+.hotel-name {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #202124;
+  flex: 1;
+  padding-right: 16rpx;
+}
+
+.star-row {
+  flex-shrink: 0;
+}
+
+.star-text {
+  font-size: 24rpx;
+  color: #FF9800;
+}
+
+.hotel-location {
+  display: flex;
+  align-items: center;
+  gap: 6rpx;
+  margin-bottom: 12rpx;
+}
+
+.location-icon {
+  font-size: 24rpx;
+}
+
+.location-text {
+  font-size: 24rpx;
+  color: #5F6368;
+}
+
+.hotel-facilities {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8rpx;
+  margin-bottom: 16rpx;
+}
+
+.facility-tag {
+  font-size: 22rpx;
+  color: #5F6368;
+  background: #F8F9FA;
+  padding: 4rpx 12rpx;
+  border-radius: 6rpx;
+}
+
+.hotel-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+}
+
+.hotel-rating {
+  display: flex;
+  flex-direction: column;
+  gap: 4rpx;
+}
+
+.rating-score {
+  font-size: 26rpx;
+  color: #FF9800;
+}
+
+.rating-count {
+  font-size: 24rpx;
+  color: #9AA0A6;
+}
+
+.hotel-price-wrap {
+  display: flex;
+  align-items: baseline;
+}
+
+.price-symbol {
+  font-size: 24rpx;
+  color: #E53935;
+}
+
+.price-num {
+  font-size: 44rpx;
+  font-weight: 700;
+  color: #E53935;
+}
+
+.price-unit {
+  font-size: 24rpx;
+  color: #5F6368;
+}
+
+/* 空状态 */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 100rpx 0;
+}
+
+.empty-icon {
+  font-size: 100rpx;
+  margin-bottom: 24rpx;
+}
+
+.empty-title {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #202124;
+  margin-bottom: 12rpx;
+}
+
+.empty-desc {
+  font-size: 28rpx;
+  color: #9AA0A6;
+}
+
+/* 加载状态 */
+.loading-state {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 60rpx;
+  color: #5F6368;
+  font-size: 28rpx;
+}
+
+.bottom-placeholder {
+  height: 100rpx;
+}

@@ -1,0 +1,322 @@
+/* pages/ai-chat/ai-chat/ai-chat.wxss */
+
+.ai-chat-page {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  background: #F0F2F5;
+}
+
+/* 历史记录侧边栏 */
+.history-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0);
+  z-index: 990;
+  pointer-events: none;
+  transition: background 0.3s;
+}
+
+.history-overlay.show {
+  background: rgba(0, 0, 0, 0.4);
+  pointer-events: auto;
+}
+
+.history-panel {
+  position: fixed;
+  top: 0;
+  left: -600rpx;
+  width: 600rpx;
+  height: 100%;
+  background: #ffffff;
+  z-index: 1000;
+  transition: left 0.3s ease;
+  display: flex;
+  flex-direction: column;
+}
+
+.history-panel.show {
+  left: 0;
+}
+
+.history-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 32rpx 24rpx;
+  border-bottom: 1px solid #E8E8E8;
+}
+
+.history-title {
+  font-size: 34rpx;
+  font-weight: 600;
+  color: #1A1A1A;
+}
+
+.history-actions {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+}
+
+.icon-btn {
+  font-size: 26rpx;
+  color: #1A73E8;
+  padding: 8rpx 12rpx;
+  border-radius: 8rpx;
+}
+
+.close-btn {
+  color: #999;
+}
+
+.history-list {
+  flex: 1;
+  padding: 16rpx 0;
+}
+
+.history-item {
+  display: flex;
+  flex-direction: column;
+  padding: 24rpx;
+  border-bottom: 1px solid #F0F0F0;
+  transition: background 0.2s;
+}
+
+.history-item:active {
+  background: #F8F9FA;
+}
+
+.history-item-title {
+  font-size: 28rpx;
+  color: #333;
+  margin-bottom: 8rpx;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.history-item-time {
+  font-size: 22rpx;
+  color: #999;
+}
+
+.history-empty {
+  padding: 60rpx 24rpx;
+  text-align: center;
+  font-size: 28rpx;
+  color: #999;
+}
+
+/* 聊天消息区域 */
+.chat-messages {
+  flex: 1;
+  padding: 24rpx;
+  overflow-y: auto;
+}
+
+/* 消息项 */
+.message-item {
+  display: flex;
+  margin-bottom: 32rpx;
+  align-items: flex-start;
+}
+
+.message-item.user {
+  flex-direction: row-reverse;
+}
+
+/* 头像 */
+.msg-avatar {
+  width: 72rpx;
+  height: 72rpx;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 36rpx;
+  flex-shrink: 0;
+}
+
+.ai-avatar {
+  background: linear-gradient(135deg, #667EEA, #764BA2);
+}
+
+.user-avatar {
+  background: linear-gradient(135deg, #1A73E8, #00A86B);
+}
+
+/* 消息内容 */
+.msg-content-wrap {
+  max-width: 520rpx;
+  margin: 0 16rpx;
+}
+
+.message-item.user .msg-content-wrap {
+  align-items: flex-end;
+}
+
+.msg-bubble {
+  padding: 20rpx 28rpx;
+  border-radius: 20rpx;
+  font-size: 30rpx;
+  line-height: 1.6;
+  word-break: break-word;
+}
+
+.msg-bubble.ai {
+  background: #ffffff;
+  color: #333;
+  border-top-left-radius: 8rpx;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.06);
+}
+
+.msg-bubble.user {
+  background: linear-gradient(135deg, #1A73E8, #00A86B);
+  color: #ffffff;
+  border-top-right-radius: 8rpx;
+}
+
+.msg-text {
+  white-space: pre-wrap;
+}
+
+.msg-time {
+  font-size: 20rpx;
+  color: #999;
+  margin-top: 8rpx;
+  padding: 0 8rpx;
+}
+
+/* 正在输入动画 */
+.typing-dots {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+  padding: 8rpx 0;
+}
+
+.dot {
+  width: 12rpx;
+  height: 12rpx;
+  border-radius: 50%;
+  background: #999;
+  animation: typing 1.4s infinite;
+}
+
+.dot:nth-child(2) { animation-delay: 0.2s; }
+.dot:nth-child(3) { animation-delay: 0.4s; }
+
+@keyframes typing {
+  0%, 60%, 100% { transform: translateY(0); opacity: 0.4; }
+  30% { transform: translateY(-8rpx); opacity: 1; }
+}
+
+/* 快捷问题 */
+.quick-questions {
+  margin-top: 32rpx;
+  padding: 24rpx;
+  background: rgba(255, 255, 255, 0.8);
+  border-radius: 16rpx;
+  backdrop-filter: blur(10px);
+}
+
+.quick-title {
+  font-size: 24rpx;
+  color: #999;
+  margin-bottom: 16rpx;
+  display: block;
+}
+
+.quick-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12rpx;
+}
+
+.quick-item {
+  padding: 12rpx 20rpx;
+  background: linear-gradient(135deg, #F0F2F5, #E8EAED);
+  border-radius: 24rpx;
+  font-size: 26rpx;
+  color: #333;
+  transition: all 0.2s;
+}
+
+.quick-item:active {
+  background: linear-gradient(135deg, #1A73E8, #00A86B);
+  color: #ffffff;
+  transform: scale(0.98);
+}
+
+/* 底部占位 */
+.bottom-spacer {
+  height: 32rpx;
+}
+
+/* 输入区域 */
+.chat-input-area {
+  display: flex;
+  align-items: center;
+  padding: 16rpx 24rpx;
+  background: #ffffff;
+  border-top: 1px solid #E8E8E8;
+  gap: 16rpx;
+}
+
+.history-btn {
+  width: 64rpx;
+  height: 64rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 36rpx;
+  flex-shrink: 0;
+}
+
+.input-wrap {
+  flex: 1;
+  height: 80rpx;
+  background: #F0F2F5;
+  border-radius: 40rpx;
+  display: flex;
+  align-items: center;
+  padding: 0 24rpx;
+}
+
+.chat-input {
+  flex: 1;
+  font-size: 30rpx;
+  color: #333;
+}
+
+.input-placeholder {
+  color: #999;
+  font-size: 30rpx;
+}
+
+.send-btn {
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: 50%;
+  background: #E8E8E8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 32rpx;
+  color: #ffffff;
+  flex-shrink: 0;
+  transition: all 0.2s;
+}
+
+.send-btn.active {
+  background: linear-gradient(135deg, #1A73E8, #00A86B);
+  transform: scale(1.05);
+}
+
+.send-btn.active:active {
+  transform: scale(0.95);
+}

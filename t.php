@@ -1,0 +1,1 @@
+<?php require '/www/wwwroot/tourist/framework/bootstrap.inc.php'; echo tablename('users_profile');

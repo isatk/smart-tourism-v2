@@ -1,0 +1,252 @@
+<!-- pages/order-detail/order-detail.wxml -->
+<view class="page" wx:if="{{order}}">
+
+  <!-- 状态横幅 -->
+  <view class="status-banner {{order._statusClass}}">
+    <view class="status-content">
+      <text class="status-icon">{{order._statusIcon}}</text>
+      <text class="status-text">{{order._statusText}}</text>
+    </view>
+    <view class="status-hint" wx:if="{{order.status === 'pending'}}">请尽快完成支付</view>
+    <view class="status-hint" wx:if="{{order.status === 'paid'}}">出示核销码给商家扫描</view>
+    <view class="status-hint" wx:if="{{order.status === 'used'}}">感谢您的使用，期待再次光临</view>
+  </view>
+
+  <!-- 项目信息卡片 -->
+  <view class="info-card">
+    <view class="card-header">
+      <view class="type-tag {{order._typeClass}}">
+        <text>{{order._typeIcon}} {{order._typeLabel}}</text>
+      </view>
+      <text class="order-no">No. {{order.order_no || order.orderNo}}</text>
+    </view>
+
+    <!-- 项目信息 -->
+    <view class="item-section" bindtap="onViewDetail">
+      <image class="item-image" src="{{order._itemImage}}" mode="aspectFill" />
+      <view class="item-details">
+        <text class="item-name">{{order._itemName}}</text>
+        <text class="item-sub">{{order._itemSub}}</text>
+        <view class="item-bottom">
+          <text class="item-price">¥{{order._itemPrice}}</text>
+          <text class="item-qty" wx:if="{{order.quantity > 1}}">× {{order.quantity}}</text>
+        </view>
+      </view>
+      <text class="arrow-icon">›</text>
+    </view>
+
+    <view class="divider"></view>
+
+    <!-- 联系信息 -->
+    <view class="info-section">
+      <view class="info-row">
+        <text class="info-label">联系人</text>
+        <text class="info-value">{{order.contact_name || order.contactName}}</text>
+      </view>
+      <view class="info-row">
+        <text class="info-label">联系电话</text>
+        <text class="info-value">{{order.contact_phone || order.contactPhone}}</text>
+      </view>
+      <view class="info-row" wx:if="{{order._formatDate}}">
+        <text class="info-label">使用日期</text>
+        <text class="info-value">{{order._formatDate}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 核销码卡片 -->
+  <view class="verify-card" wx:if="{{order.status === 'paid' && order.verify_code}}">
+    <view class="verify-header">
+      <text class="verify-title">核销码</text>
+      <text class="verify-hint">出示给商家扫描</text>
+    </view>
+    <view class="verify-content">
+      <!-- 二维码 -->
+      <view class="qrcode-wrapper">
+        <image 
+          class="qrcode-image" 
+          src="{{order._qrcodeUrl}}" 
+          mode="aspectFit"
+          bindtap="onPreviewQrcode"
+        />
+        <view class="qrcode-tip">点击查看大图</view>
+      </view>
+      <!-- 数字码 -->
+      <view class="verify-code-box" bindtap="onCopyCode">
+        <text class="verify-code-label">数字码</text>
+        <text class="verify-code-text">{{order.verify_code}}</text>
+        <view class="copy-btn">
+          <text>点击复制</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 价格明细卡片 -->
+  <view class="price-card">
+    <view class="price-title">费用明细</view>
+    <view class="price-row">
+      <text class="price-label">单价</text>
+      <text class="price-value">¥{{order._itemPrice}}</text>
+    </view>
+    <view class="price-row" wx:if="{{order.quantity > 1}}">
+      <text class="price-label">数量</text>
+      <text class="price-value">× {{order.quantity}}</text>
+    </view>
+    <view class="price-row discount" wx:if="{{order.discount > 0}}">
+      <text class="price-label">优惠</text>
+      <text class="price-value">-¥{{order.discount}}</text>
+    </view>
+    <view class="price-row total">
+      <text class="price-label">合计</text>
+      <text class="price-value primary">¥{{order._totalPrice}}</text>
+    </view>
+  </view>
+
+  <!-- 时间线卡片 -->
+  <view class="timeline-card">
+    <view class="timeline-title">订单信息</view>
+    <view class="timeline-list">
+      <view class="timeline-item">
+        <view class="timeline-dot"></view>
+        <view class="timeline-content">
+          <text class="timeline-label">下单时间</text>
+          <text class="timeline-value">{{order._createTime}}</text>
+        </view>
+      </view>
+      <view class="timeline-item" wx:if="{{order._payTime}}">
+        <view class="timeline-dot paid"></view>
+        <view class="timeline-content">
+          <text class="timeline-label">支付时间</text>
+          <text class="timeline-value">{{order._payTime}}</text>
+        </view>
+      </view>
+      <view class="timeline-item" wx:if="{{order._useTime}}">
+        <view class="timeline-dot used"></view>
+        <view class="timeline-content">
+          <text class="timeline-label">使用时间</text>
+          <text class="timeline-value">{{order._useTime}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 操作按钮 -->
+  <view class="action-bar" wx:if="{{order.status === 'pending'}}">
+    <button class="btn-cancel" bindtap="onCancel">取消订单</button>
+    <button class="btn-pay" bindtap="onPay">立即支付</button>
+  </view>
+
+  <view class="action-bar single" wx:if="{{order.status === 'paid'}}">
+    <button class="btn-primary" bindtap="onCopyCode">复制核销码</button>
+  </view>
+
+  <view class="bottom-spacer"></view>
+
+</view>
+
+<!-- 演示数据预览模式 -->
+<view class="page demo-mode" wx:if="{{isDemo}}">
+
+  <!-- 状态横幅 - 待支付 -->
+  <view class="status-banner status-pending">
+    <view class="status-content">
+      <text class="status-icon">⏰</text>
+      <text class="status-text">待支付</text>
+    </view>
+    <view class="status-hint">请尽快完成支付</view>
+  </view>
+
+  <!-- 项目信息卡片 -->
+  <view class="info-card">
+    <view class="card-header">
+      <view class="type-tag type-attraction">
+        <text>🏔️ 景点门票</text>
+      </view>
+      <text class="order-no">No. ORD202603270001</text>
+    </view>
+
+    <view class="item-section">
+      <image class="item-image" src="/images/demo/shilin.jpg" mode="aspectFill" />
+      <view class="item-details">
+        <text class="item-name">石林风景区</text>
+        <text class="item-sub">成人票 · 景区入园门票</text>
+        <view class="item-bottom">
+          <text class="item-price">¥175</text>
+          <text class="item-qty">× 2</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="divider"></view>
+
+    <view class="info-section">
+      <view class="info-row">
+        <text class="info-label">联系人</text>
+        <text class="info-value">张三</text>
+      </view>
+      <view class="info-row">
+        <text class="info-label">联系电话</text>
+        <text class="info-value">138****8888</text>
+      </view>
+      <view class="info-row">
+        <text class="info-label">使用日期</text>
+        <text class="info-value">2026-04-05</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 价格明细卡片 -->
+  <view class="price-card">
+    <view class="price-title">费用明细</view>
+    <view class="price-row">
+      <text class="price-label">成人票</text>
+      <text class="price-value">¥175 × 2</text>
+    </view>
+    <view class="price-row">
+      <text class="price-label">保险费</text>
+      <text class="price-value">¥0</text>
+    </view>
+    <view class="price-row discount">
+      <text class="price-label">优惠券</text>
+      <text class="price-value">-¥20</text>
+    </view>
+    <view class="price-row total">
+      <text class="price-label">合计</text>
+      <text class="price-value primary">¥330</text>
+    </view>
+  </view>
+
+  <!-- 时间线卡片 -->
+  <view class="timeline-card">
+    <view class="timeline-title">订单信息</view>
+    <view class="timeline-list">
+      <view class="timeline-item">
+        <view class="timeline-dot"></view>
+        <view class="timeline-content">
+          <text class="timeline-label">下单时间</text>
+          <text class="timeline-value">2026-03-27 18:20</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 操作按钮 -->
+  <view class="action-bar">
+    <button class="btn-cancel">取消订单</button>
+    <button class="btn-pay">立即支付</button>
+  </view>
+
+</view>
+
+<!-- Loading -->
+<view class="loading-page" wx:if="{{loading && !order}}">
+  <view class="loading-spinner"></view>
+  <text class="loading-text">加载中...</text>
+</view>
+
+<!-- Empty -->
+<view class="empty-page" wx:if="{{!loading && !order && !isDemo}}">
+  <text class="empty-icon">📋</text>
+  <text class="empty-text">订单不存在</text>
+</view>

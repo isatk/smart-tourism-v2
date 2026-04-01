@@ -1,0 +1,42 @@
+/* pages/settings/settings.wxss */
+.page {
+  min-height: 100vh;
+  background: #F8F9FA;
+  padding: 16rpx;
+}
+
+.menu-list {
+  background: #fff;
+  border-radius: 16rpx;
+  overflow: hidden;
+}
+
+.menu-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 32rpx 24rpx;
+  border-bottom: 1rpx solid #F0F0F0;
+}
+
+.menu-item:last-child {
+  border-bottom: none;
+}
+
+.menu-label {
+  font-size: 30rpx;
+  color: #202124;
+}
+
+.menu-arrow {
+  font-size: 32rpx;
+  color: #D0D0D0;
+}
+
+.menu-item.logout {
+  justify-content: center;
+}
+
+.logout-text {
+  color: #E53935;
+}

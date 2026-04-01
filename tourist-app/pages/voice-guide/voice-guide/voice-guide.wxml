@@ -1,0 +1,128 @@
+<!-- pages/voice-guide/voice-guide/voice-guide.wxml -->
+<view class="voice-guide-page">
+
+  <!-- 顶部提示 -->
+  <view class="top-tip">
+    <text class="tip-icon">🎧</text>
+    <text class="tip-text">边走边听，深度了解每个景点的故事</text>
+  </view>
+
+  <!-- 语音列表 -->
+  <scroll-view class="voice-list" scroll-y>
+    <view
+      class="voice-card"
+      wx:for="{{voiceList}}"
+      wx:key="id"
+      data-id="{{item.id}}"
+    >
+      <!-- 封面 -->
+      <view class="voice-cover">
+        <image
+          class="cover-img"
+          src="{{item.coverImage}}"
+          mode="aspectFill"
+          binderror="onCoverError"
+          data-id="{{item.id}}"
+        />
+        <!-- 封面占位图（图片加载失败时显示） -->
+        <view class="cover-placeholder" wx:if="{{!item.coverLoaded}}">
+          <text class="placeholder-icon">🏔️</text>
+        </view>
+        <!-- 播放按钮 -->
+        <view
+          class="play-btn-wrap {{currentVoice.id === item.id && isPlaying ? 'playing' : ''}}"
+          bindtap="onPlayTap"
+          data-id="{{item.id}}"
+        >
+          <view class="play-btn">
+            <text class="play-icon">{{currentVoice.id === item.id && isPlaying ? '⏸' : '▶'}}</text>
+          </view>
+        </view>
+        <!-- 播放中波纹动画 -->
+        <view class="ripple {{currentVoice.id === item.id && isPlaying ? 'active' : ''}}" wx:if="{{currentVoice.id === item.id}}"></view>
+      </view>
+
+      <!-- 语音信息 -->
+      <view class="voice-info">
+        <view class="info-top">
+          <view class="voice-title-row">
+            <text class="voice-title">{{item.title}}</text>
+            <view class="play-count">
+              <text>🎧</text>
+              <text>{{item.playCount}}</text>
+            </view>
+          </view>
+          <text class="voice-subtitle">{{item.subtitle}}</text>
+        </view>
+
+        <!-- 进度条（当前播放项显示） -->
+        <view class="progress-section" wx:if="{{currentVoice && currentVoice.id === item.id}}">
+          <view class="progress-wrap">
+            <view class="progress-bar">
+              <view class="progress-fill" style="width: {{playProgress}}%;"></view>
+              <view
+                class="progress-thumb"
+                style="left: {{playProgress}}%;"
+                bindtap="onProgressTap"
+                data-progress="{{playProgress}}"
+              ></view>
+            </view>
+          </view>
+          <view class="time-row">
+            <text class="time-text">{{playTime}}</text>
+            <text class="time-text">{{totalTime}}</text>
+          </view>
+        </view>
+
+        <!-- 底部操作 -->
+        <view class="voice-actions">
+          <view class="action-item">
+            <text>⏱️</text>
+            <text class="action-text">{{item.duration}}</text>
+          </view>
+          <view class="action-item">
+            <text>📦</text>
+            <text class="action-text">{{item.size}}</text>
+          </view>
+          <view
+            class="action-btn {{item.downloaded ? 'downloaded' : ''}}"
+            bindtap="onDownloadTap"
+            data-id="{{item.id}}"
+          >
+            <text>{{item.downloaded ? '✅ 已下载' : '⬇️ 下载'}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 空状态 -->
+    <view class="empty-state" wx:if="{{voiceList.length === 0}}">
+      <text class="empty-icon">🎙️</text>
+      <text class="empty-text">暂无语音导览</text>
+      <text class="empty-desc">精彩解说即将上线，敬请期待</text>
+    </view>
+  </scroll-view>
+
+  <!-- 底部迷你播放器（播放中显示） -->
+  <view class="mini-player {{currentVoice ? 'show' : ''}}">
+    <view class="mini-cover">
+      <image class="mini-img" src="{{currentVoice.coverImage}}" mode="aspectFill" wx:if="{{currentVoice}}" />
+      <view class="mini-placeholder" wx:if="{{!currentVoice || !currentVoice.coverImage}}">🏔️</view>
+    </view>
+    <view class="mini-info">
+      <text class="mini-title">{{currentVoice ? currentVoice.title : ''}}</text>
+      <view class="mini-progress">
+        <view class="mini-progress-fill" style="width: {{playProgress}}%;"></view>
+      </view>
+    </view>
+    <view class="mini-controls">
+      <view class="mini-btn" bindtap="onPlayTap" data-id="{{currentVoice.id}}">
+        <text>{{isPlaying ? '⏸' : '▶'}}</text>
+      </view>
+      <view class="mini-btn" bindtap="stopVoice">
+        <text>⏹</text>
+      </view>
+    </view>
+  </view>
+
+</view>

@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Cookie设置测试</title>
+</head>
+<body>
+    <h2>Cookie设置测试</h2>
+    <p>用户名: admin</p>
+    <p>UID: 1</p>
+    <p id="status">正在设置Cookie...</p>
+    
+    <script>
+        // 设置测试Cookie
+        var cookie_name = 'fc20b4fa_test';
+        var cookie_value = 'test_value_' + Date.now();
+        
+        // 设置Cookie
+        document.cookie = cookie_name + '=' + cookie_value + '; path=/; expires=<?php echo gmdate('D, d M Y H:i:s', time() + 86400); ?> GMT';
+        
+        // 检查Cookie
+        var cookies = document.cookie;
+        document.getElementById('status').textContent = 'Cookie已设置: ' + cookies;
+        
+        // 2秒后跳转
+        setTimeout(function() {
+            window.location.href = 'http://192.168.1.5/web/index.php?c=home&a=welcome';
+        }, 3000);
+    </script>
+</body>
+</html>

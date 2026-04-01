@@ -1,0 +1,180 @@
+/* components/recommend-card/recommend-card.wxss */
+
+/* 卡片容器 */
+.recommend-card {
+  background: #ffffff;
+  border-radius: 16rpx;
+  overflow: hidden;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.08);
+  transition: all 0.2s;
+}
+
+.recommend-card:active {
+  transform: scale(0.98);
+  opacity: 0.9;
+}
+
+/* 尺寸变体 */
+.recommend-card.small .card-cover {
+  height: 180rpx;
+}
+
+.recommend-card.normal .card-cover {
+  height: 220rpx;
+}
+
+.recommend-card.large .card-cover {
+  height: 280rpx;
+}
+
+/* 封面 */
+.card-cover {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+}
+
+.cover-img {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.cover-placeholder {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, #E8F0FE, #D2E3FC);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.placeholder-icon {
+  font-size: 64rpx;
+}
+
+/* 类型标签 */
+.type-badge {
+  position: absolute;
+  top: 12rpx;
+  left: 12rpx;
+  padding: 4rpx 12rpx;
+  border-radius: 8rpx;
+  font-size: 20rpx;
+}
+
+.recommend-card .type-badge {
+  background: rgba(99, 102, 241, 0.85);
+  color: #ffffff;
+}
+
+.type-text {
+  font-size: 20rpx;
+}
+
+/* 价格标签 */
+.price-badge {
+  position: absolute;
+  bottom: 12rpx;
+  right: 12rpx;
+  padding: 6rpx 14rpx;
+  background: rgba(229, 57, 53, 0.9);
+  border-radius: 8rpx;
+}
+
+.price-text {
+  color: #ffffff;
+  font-size: 24rpx;
+  font-weight: 600;
+}
+
+/* 距离标签 */
+.distance-badge {
+  position: absolute;
+  top: 12rpx;
+  right: 12rpx;
+  padding: 4rpx 12rpx;
+  background: rgba(0, 0, 0, 0.5);
+  border-radius: 8rpx;
+  color: #ffffff;
+  font-size: 20rpx;
+}
+
+/* 卡片信息 */
+.card-info {
+  padding: 16rpx;
+}
+
+/* 标题 */
+.info-header {
+  margin-bottom: 8rpx;
+}
+
+.card-title {
+  display: block;
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #202124;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* 标签行 */
+.tags-row {
+  margin-bottom: 8rpx;
+}
+
+.tags-text {
+  font-size: 22rpx;
+  color: #5F6368;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* 底部信息 */
+.info-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 8rpx;
+}
+
+.rating-wrap {
+  display: flex;
+  align-items: center;
+  gap: 6rpx;
+}
+
+.rating-star {
+  font-size: 22rpx;
+}
+
+.rating-value {
+  font-size: 24rpx;
+  color: #FF9800;
+  font-weight: 500;
+}
+
+.review-count {
+  font-size: 20rpx;
+  color: #9AA0A6;
+  margin-left: 4rpx;
+}
+
+.card-price {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #E53935;
+}
+
+.card-price.price-free {
+  color: #00A86B;
+  font-size: 26rpx;
+}
+
+.price-symbol {
+  font-size: 22rpx;
+  font-weight: 400;
+}
