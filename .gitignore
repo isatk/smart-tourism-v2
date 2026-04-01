@@ -3,3 +3,14 @@
 node_modules/
 .DS_Store
 
+node_modules/
+admin-server/node_modules/
+admin-web/node_modules/
+*.log
+.env
+.env.*
+uploads/
+dist/
+.DS_Store
+*.bak
+
