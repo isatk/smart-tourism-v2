@@ -1,154 +1,207 @@
-# 微信小程序智慧旅游综合服务平台 - 管理后台
+# 智慧旅游综合服务平台
 
-一个功能完善的旅游App管理后台系统，包含前端和后端服务。
+> 一款面向景区、酒店、餐饮的智慧旅游小程序解决方案
 
-## 项目结构
+## 项目简介
+
+智慧旅游综合服务平台是一套完整的智慧旅游解决方案，包含：
+- 微信小程序客户端
+- Web管理后台
+- Node.js API服务
+
+## 技术架构
 
 ```
-tourist-admin/
-├── admin-web/           # 前端项目（Vue.js + Element UI）
-│   ├── src/
-│   │   ├── views/      # 页面组件
-│   │   ├── router/     # 路由配置
-│   │   ├── App.vue     # 根组件
-│   │   └── main.js     # 入口文件
-│   ├── package.json
-│   └── vue.config.js
-│
-└── admin-server/       # 后端API服务（Node.js + Express）
-    ├── src/
-    │   ├── routes/     # 路由
-    │   ├── middleware/ # 中间件
-    │   └── app.js       # 入口文件
-    └── package.json
+┌─────────────────────────────────────────┐
+│           微信小程序 (tourist-app)        │
+│    首页/景点/酒店/餐厅/订单/我的/AI助手    │
+└─────────────────┬─────────────────────┘
+                  │
+        ┌────────▼────────┐
+        │   用户端 API      │ :3001
+        │  (Express.js)   │
+        └────────┬────────┘
+                  │
+        ┌────────▼────────┐
+        │     MySQL       │
+        │  (tourist_db)   │
+        └────────┬────────┘
+                  │
+        ┌────────▼────────┐
+        │   管理端 API     │ :3000
+        │  (Express.js)   │
+        └────────┬────────┘
+                  │
+        ┌────────▼────────┐
+        │   Web管理后台    │ :8080
+        │   (Vue.js)     │
+        └───────────────┘
 ```
-
-## 功能模块
-
-### 前端功能
-- **数据概览** - 统计面板、销售趋势、订单分布、热门排行、待办事项
-- **景点管理** - 景点列表、添加、编辑、删除、上下架、评分
-- **酒店管理** - 酒店列表、添加、编辑、删除、星级、设施
-- **餐饮管理** - 餐厅列表、添加、编辑、删除、菜系
-- **订单管理** - 订单列表、查看详情、确认、退款、筛选
-- **用户管理** - 用户列表、状态管理、余额
-- **优惠券管理** - 优惠券列表、添加、编辑、删除、发放
-- **数据报表** - 订单报表、用户报表、景点报表、营收报表、Excel导出
-- **通知公告** - 公告列表、发布、撤回、查看
-- **角色管理** - 角色列表、添加、编辑、删除、权限分配
-- **菜单管理** - 菜单树、添加、编辑、删除
-- **操作日志** - 日志查询、筛选、导出
-- **系统设置** - 系统配置
-
-### 后端API
-- RESTful API设计
-- JWT认证 + 权限中间件
-- 完整的CRUD接口
-- 数据统计分析
-- CSV报表导出
-
-## 技术栈
-
-### 前端
-- Vue.js 3
-- Vue Router
-- Element Plus
-- ECharts
-- Axios
-
-### 后端
-- Node.js
-- Express
-- JWT
-- bcryptjs
 
 ## 快速开始
 
-### 前端启动
+### 环境要求
+
+| 环境 | 版本 |
+|------|------|
+| Node.js | >= 16.0 |
+| MySQL | >= 5.7 |
+| Nginx | >= 1.18 |
+
+### 安装步骤
 
 ```bash
-cd admin-web
-npm install
-npm run serve
-```
+# 1. 克隆代码
+git clone https://github.com/isatk/tourist-admin.git
+cd tourist-admin
 
-访问 http://localhost:8080
-
-### 后端启动
-
-```bash
+# 2. 安装后端依赖
 cd admin-server
 npm install
+
+# 3. 配置数据库
+mysql -uroot -p < ../database/init.sql
+
+# 4. 启动后端服务
 npm start
+
+# 5. 安装前端依赖 (可选)
+cd ../admin-web
+npm install
+npm run build
 ```
 
-服务运行在 http://localhost:3000
+### 服务端口
 
-## 默认账号
+| 服务 | 端口 | 说明 |
+|------|------|------|
+| 管理端API | 3000 | 后台接口服务 |
+| 用户端API | 3001 | 小程序接口服务 |
+| Web后台 | 8080 | 前台静态资源 |
 
-- 用户名：admin
-- 密码：admin123
+## 功能模块
 
-## API接口
+### 小程序功能
 
-### 认证
-- POST /api/auth/login - 登录
-- POST /api/auth/logout - 退出
-- GET /api/auth/profile - 获取用户信息
+| 模块 | 功能 |
+|------|------|
+| 首页 | Banner、推荐景点、酒店、餐厅 |
+| 景点 | 景点列表、详情、收藏、评价 |
+| 酒店 | 酒店列表、详情、预订 |
+| 餐厅 | 餐厅列表、详情、预约 |
+| 订单 | 创建订单、支付、取消 |
+| AI助手 | 智能推荐、语音导览 |
+| 我的 | 个人信息、订单、收藏 |
 
-### 数据概览
-- GET /api/dashboard/stats - 统计数据
-- GET /api/dashboard/trend - 趋势数据
-- GET /api/dashboard/distribution - 分布数据
-- GET /api/dashboard/hot-spots - 热门景点
-- GET /api/dashboard/recent-orders - 最新订单
+### 管理后台功能
 
-### 景点管理
-- GET /api/attractions - 景点列表
-- GET /api/attractions/:id - 景点详情
-- POST /api/attractions - 添加景点
-- PUT /api/attractions/:id - 更新景点
-- DELETE /api/attractions/:id - 删除景点
+| 模块 | 功能 |
+|------|------|
+| 仪表盘 | 数据统计、收入分析 |
+| 用户管理 | 用户列表、禁用/启用 |
+| 景点管理 | 增删改查、上下架 |
+| 酒店管理 | 增删改查、房型管理 |
+| 餐厅管理 | 增删改查、餐位管理 |
+| 订单管理 | 订单列表、核销处理 |
+| AI运营 | 知识库、FAQ、推荐配置 |
 
-### 酒店管理
-- GET /api/hotels - 酒店列表
-- GET /api/hotels/:id - 酒店详情
-- POST /api/hotels - 添加酒店
-- PUT /api/hotels/:id - 更新酒店
-- DELETE /api/hotels/:id - 删除酒店
+## 数据库
 
-### 餐饮管理
-- GET /api/restaurants - 餐厅列表
-- GET /api/restaurants/:id - 餐厅详情
-- POST /api/restaurants - 添加餐厅
-- PUT /api/restaurants/:id - 更新餐厅
-- DELETE /api/restaurants/:id - 删除餐厅
+### 数据表
 
-### 订单管理
-- GET /api/orders - 订单列表
-- GET /api/orders/:id - 订单详情
-- PUT /api/orders/:id/confirm - 确认订单
-- PUT /api/orders/:id/refund - 退款
-- DELETE /api/orders/:id - 删除订单
+| 表名 | 说明 |
+|------|------|
+| users | 用户表 |
+| attractions | 景点表 |
+| hotels | 酒店表 |
+| restaurants | 餐厅表 |
+| orders | 订单表 |
+| coupons | 优惠券表 |
+| favorites | 收藏表 |
+| banners | Banner表 |
 
-### 用户管理
-- GET /api/users - 用户列表
-- GET /api/users/:id - 用户详情
-- PUT /api/users/:id/status - 更新用户状态
-- DELETE /api/users/:id - 删除用户
+### 数据统计
 
-### 优惠券管理
-- GET /api/coupons - 优惠券列表
-- GET /api/coupons/:id - 优惠券详情
-- POST /api/coupons - 添加优惠券
-- PUT /api/coupons/:id - 更新优惠券
-- DELETE /api/coupons/:id - 删除优惠券
+| 数据 | 数量 |
+|------|------|
+| 景点 | 40条 |
+| 酒店 | 33条 |
+| 餐厅 | 33条 |
+| 订单 | 145条 |
+| 用户 | 30条 |
 
-### 数据导出
-- GET /api/export/orders - 导出订单报表
-- GET /api/export/users - 导出用户报表
-- GET /api/export/revenue - 导出营收报表
+## 测试账号
+
+| 系统 | 账号 | 密码 |
+|------|------|------|
+| 管理后台 | admin | admin123 |
+| 用户登录 | 13800138001 | test123 |
+
+## 接口地址
+
+| 环境 | 地址 |
+|------|------|
+| 服务器IP | 49.234.51.136 |
+| 管理端API | http://49.234.51.136/api |
+| 用户端API | http://49.234.51.136/api/user |
+| 管理后台 | http://49.234.51.136/ |
+
+## 目录结构
+
+```
+tourist-admin/
+├── admin-server/     # Node.js API服务
+│   ├── src/
+│   │   ├── app.js          # 管理端入口
+│   │   ├── app-user.js     # 用户端入口
+│   │   ├── routes/         # 路由
+│   │   ├── middleware/     # 中间件
+│   │   └── db/            # 数据库
+│   └── package.json
+├── admin-web/        # Vue.js管理后台 (可选)
+├── tourist-app/     # 微信小程序
+│   ├── pages/        # 页面
+│   ├── utils/       # 工具
+│   └── app.js       # 入口
+├── database/        # 数据库脚本
+└── README.md        # 本文档
+```
+
+## 常见问题
+
+### 1. 数据库连接失败
+检查MySQL服务是否启动，确认用户名密码正确。
+
+### 2. API接口超时
+检查防火墙设置，确认端口3000/3001已开放。
+
+### 3. 小程序无法登录
+确认users表有password字段，如没有请执行：
+```sql
+ALTER TABLE users ADD COLUMN password VARCHAR(255) AFTER phone;
+```
+
+## 开发团队
+
+| 角色 | 说明 |
+|------|------|
+| 产品设计 | 需求分析、原型设计 |
+| 前端开发 | 微信小程序、Web后台 |
+| 后端开发 | Node.js API、数据库 |
+| 测试 | 功能测试、接口测试 |
+| 运维 | 服务器部署、环境配置 |
 
 ## 许可证
 
 MIT License
+
+## 版本历史
+
+| 版本 | 日期 | 说明 |
+|------|------|------|
+| v1.0 | 2026-04-01 | 初始版本 |
+| v1.1 | 2026-04-02 | 优化与修复 |
+
+---
+
+**智慧旅游综合服务平台 - 让旅游更简单**
