@@ -1,0 +1,48 @@
+{
+  "test_id": "recommend_001",
+  "test_name": "推荐算法测试",
+  "test_type": "algorithm",
+  "variants": [
+    {
+      "id": "A",
+      "name": "热门推荐",
+      "traffic": 15,
+      "config": {
+        "algo_type": "popular",
+        "weight_sales": 0.6,
+        "weight_rating": 0.4,
+        "rec_count": 6
+      }
+    },
+    {
+      "id": "B",
+      "name": "历史推荐",
+      "traffic": 15,
+      "config": {
+        "algo_type": "personal",
+        "based_on": "browse_history",
+        "rec_count": 6
+      }
+    },
+    {
+      "id": "C",
+      "name": "混合推荐",
+      "traffic": 70,
+      "config": {
+        "algo_type": "hybrid",
+        "weight_popular": 0.3,
+        "weight_personal": 0.4,
+        "weight_context": 0.3,
+        "rec_count": 6
+      }
+    }
+  ],
+  "start_date": "2026-04-07",
+  "end_date": "2026-04-28",
+  "min_sample_size": 2000,
+  "target_metric": {
+    "primary": "cvr",
+    "threshold": 0.15,
+    "direction": "increase"
+  }
+}

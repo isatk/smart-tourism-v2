@@ -1,0 +1,125 @@
+{
+  "baseline_date": "2026-04-02",
+  "version": "1.0.0",
+  "database": "weiqing",
+  "description": "数据库性能基线",
+  "metrics": {
+    "connection_pool": {
+      "max_size": 50,
+      "normal_size": 25,
+      "in_use_avg": 15,
+      "available": 35,
+      "waiters_avg": 0,
+      "connection_timeout_ms": 5000,
+      "idle_timeout_ms": 30000
+    },
+    "query_performance": {
+      "avg_select_time_ms": 8,
+      "avg_insert_time_ms": 12,
+      "avg_update_time_ms": 15,
+      "avg_delete_time_ms": 10,
+      "p50_query_time_ms": 5,
+      "p95_query_time_ms": 25,
+      "p99_query_time_ms": 80,
+      "slow_query_threshold_ms": 1000,
+      "slow_query_count_per_day": 5,
+      "full_table_scan_count_per_day": 2
+    },
+    "storage": {
+      "total_size_mb": 8.62,
+      "data_size_mb": 6.50,
+      "index_size_mb": 2.12,
+      "free_space_mb": 91.38,
+      "fragmentation_percent": 5,
+      "total_tables": 714,
+      "total_rows_estimate": 150000,
+      "avg_rows_per_table": 210,
+      "largest_table_name": "lh_order",
+      "largest_table_rows": 50000
+    },
+    "replication": {
+      "mode": "standalone",
+      "binlog_enabled": false,
+      "relay_log_enabled": false,
+      "seconds_behind_master": null
+    },
+    "innodb_metrics": {
+      "buffer_pool_size_mb": 256,
+      "buffer_pool_used_percent": 70,
+      "buffer_pool_hit_rate": 95,
+      "log_file_size_mb": 48,
+      "log_write_requests_per_sec": 50,
+      "innodb_pages_read_per_sec": 100,
+      "innodb_pages_written_per_sec": 80
+    },
+    "traffic": {
+      "queries_per_day": 500000,
+      "queries_per_hour_avg": 20833,
+      "queries_per_hour_peak": 50000,
+      "connections_per_hour_avg": 500,
+      "connections_per_hour_peak": 1500
+    }
+  },
+  "key_queries": {
+    "order_list_query": {
+      "sql_pattern": "SELECT * FROM lh_order WHERE uid = ? ORDER BY create_time DESC LIMIT ?",
+      "avg_time_ms": 15,
+      "p95_time_ms": 45,
+      "p99_time_ms": 120,
+      "executions_per_day": 5000
+    },
+    "product_list_query": {
+      "sql_pattern": "SELECT p.*, c.name FROM lh_product p LEFT JOIN lh_category c ON p.cid = c.id WHERE p.status = 1",
+      "avg_time_ms": 25,
+      "p95_time_ms": 80,
+      "p99_time_ms": 200,
+      "executions_per_day": 8000
+    },
+    "user_info_query": {
+      "sql_pattern": "SELECT * FROM lh_users WHERE openid = ?",
+      "avg_time_ms": 3,
+      "p95_time_ms": 10,
+      "p99_time_ms": 25,
+      "executions_per_day": 15000
+    },
+    "order_stats_query": {
+      "sql_pattern": "SELECT COUNT(*), SUM(price) FROM lh_order WHERE uid = ? AND create_time > ?",
+      "avg_time_ms": 10,
+      "p95_time_ms": 30,
+      "p99_time_ms": 80,
+      "executions_per_day": 2000
+    }
+  },
+  "table_stats": {
+    "lh_users": {
+      "rows": 5000,
+      "size_kb": 2048,
+      "index_coverage_percent": 90,
+      "hot_data_days": 30
+    },
+    "lh_order": {
+      "rows": 50000,
+      "size_mb": 3.5,
+      "index_coverage_percent": 80,
+      "hot_data_days": 7
+    },
+    "lh_product": {
+      "rows": 1000,
+      "size_kb": 512,
+      "index_coverage_percent": 95,
+      "hot_data_days": 365
+    },
+    "lh_category": {
+      "rows": 50,
+      "size_kb": 8,
+      "index_coverage_percent": 100,
+      "hot_data_days": 365
+    }
+  },
+  "_metadata": {
+    "数据来源": "MySQL performance_schema + information_schema",
+    "采集周期": "7天",
+    "更新时间": "2026-04-02",
+    "负责人": "ops"
+  }
+}

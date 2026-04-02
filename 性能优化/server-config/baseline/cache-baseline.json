@@ -1,0 +1,133 @@
+{
+  "baseline_date": "2026-04-02",
+  "version": "1.0.0",
+  "description": "Redis缓存性能基线",
+  "redis": {
+    "version": "7.x",
+    "mode": "standalone",
+    "os": "Linux",
+    "architecture": "standalone"
+  },
+  "metrics": {
+    "memory": {
+      "used_memory_mb": 200,
+      "used_memory_peak_mb": 250,
+      "maxmemory_mb": 2048,
+      "memory_usage_percent": 10,
+      "fragmentation_ratio": 1.02,
+      "allocator_frag_ratio": 1.05
+    },
+    "connections": {
+      "total_connections": 50,
+      "connected_clients": 25,
+      "blocked_clients": 0,
+      "max_clients": 10000,
+      "rejected_connections_per_day": 0
+    },
+    "throughput": {
+      "ops_per_second": 500,
+      "ops_per_second_peak": 1200,
+      "total_commands_processed": 50000000
+    },
+    "hit_rate": {
+      "keyspace_hits": 4250000,
+      "keyspace_misses": 750000,
+      "hit_rate_percent": 85,
+      "miss_rate_percent": 15
+    },
+    "eviction": {
+      "evicted_keys_per_hour": 2,
+      "evicted_keys_total": 100,
+      "keyspace_expired_keys_per_hour": 50,
+      "keyspace_expired_keys_total": 5000
+    },
+    "persistence": {
+      "rdb_enabled": true,
+      "rdb_bgsave_in_progress": false,
+      "rdb_last_bgsave_status": "ok",
+      "aof_enabled": true,
+      "aof_rewrite_in_progress": false,
+      "aof_fsync": "everysec"
+    },
+    "network": {
+      "total_connections_received": 50000,
+      "total_commands_processed": 50000000,
+      "input_kbps": 500,
+      "output_kbps": 2000
+    }
+  },
+  "cache_patterns": {
+    "user_session": {
+      "key_pattern": "session:{openid}:*",
+      "ttl_seconds": 7200,
+      "avg_size_kb": 2,
+      "key_count_estimate": 5000,
+      "hit_rate_percent": 95,
+      "memory_mb": 10
+    },
+    "product_list": {
+      "key_pattern": "product:list:*",
+      "ttl_seconds": 300,
+      "avg_size_kb": 50,
+      "key_count_estimate": 100,
+      "hit_rate_percent": 80,
+      "memory_mb": 5
+    },
+    "product_detail": {
+      "key_pattern": "product:detail:{id}",
+      "ttl_seconds": 600,
+      "avg_size_kb": 5,
+      "key_count_estimate": 1000,
+      "hit_rate_percent": 85,
+      "memory_mb": 5
+    },
+    "order_cache": {
+      "key_pattern": "order:{id}",
+      "ttl_seconds": 600,
+      "avg_size_kb": 5,
+      "key_count_estimate": 500,
+      "hit_rate_percent": 90,
+      "memory_mb": 3
+    },
+    "user_cart": {
+      "key_pattern": "cart:{openid}",
+      "ttl_seconds": 86400,
+      "avg_size_kb": 3,
+      "key_count_estimate": 5000,
+      "hit_rate_percent": 88,
+      "memory_mb": 15
+    },
+    "category_tree": {
+      "key_pattern": "category:tree",
+      "ttl_seconds": 3600,
+      "avg_size_kb": 30,
+      "key_count_estimate": 5,
+      "hit_rate_percent": 98,
+      "memory_mb": 0.15
+    },
+    "config_cache": {
+      "key_pattern": "config:*",
+      "ttl_seconds": 3600,
+      "avg_size_kb": 1,
+      "key_count_estimate": 50,
+      "hit_rate_percent": 99,
+      "memory_mb": 0.05
+    }
+  },
+  "memory_breakdown": {
+    "session": "10mb",
+    "product_cache": "10mb",
+    "order_cache": "3mb",
+    "cart_cache": "15mb",
+    "category_cache": "0.2mb",
+    "other": "2mb",
+    "overhead": "160mb",
+    "total_used": "200mb"
+  },
+  "_metadata": {
+    "数据来源": "Redis INFO command",
+    "采集周期": "7天",
+    "更新时间": "2026-04-02",
+    "负责人": "ops"
+  }
+}

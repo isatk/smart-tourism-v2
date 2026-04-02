@@ -1,0 +1,32 @@
+{
+  "project": "tourist-app",
+  "version": "1.0",
+  "description": "智慧旅游微信小程序 - 代码同步配置",
+  "source": "/var/www/tourist-admin/tourist-app/",
+  "target": "C:\\Users\\Administrator\\tourist-admin\\tourist-app\\",
+  "remote_host": "49.234.51.136",
+  "ssh_key": "C:\\Users\\Administrator\\.ssh\\id_ed25519",
+  "config_files": [
+    "utils/api.js",
+    "app.js",
+    "app.json",
+    "project.config.json"
+  ],
+  "required_config": {
+    "BASE_URL": "http://49.234.51.136/api",
+    "APP_ID": "wx4b36de77030c3fc7"
+  },
+  "sync_on_start": true,
+  "auto_fix": true,
+  "verify_after_sync": true,
+  "exclude_patterns": [
+    "node_modules/*",
+    "*.log",
+    ".DS_Store",
+    "dist/*"
+  ],
+  "health_check": {
+    "api_endpoint": "http://49.234.51.136/api/auth/login",
+    "timeout": 10
+  }
+}

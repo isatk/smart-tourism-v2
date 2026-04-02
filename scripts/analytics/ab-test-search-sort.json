@@ -1,0 +1,46 @@
+{
+  "test_id": "search_sort_001",
+  "test_name": "搜索排序测试",
+  "test_type": "search",
+  "variants": [
+    {
+      "id": "A",
+      "name": "销量优先",
+      "traffic": 15,
+      "config": {
+        "sort_by": "sales_rating",
+        "weight_sales": 0.5,
+        "weight_rating": 0.5
+      }
+    },
+    {
+      "id": "B",
+      "name": "评分优先",
+      "traffic": 15,
+      "config": {
+        "sort_by": "rating_sales",
+        "weight_rating": 0.7,
+        "weight_sales": 0.3
+      }
+    },
+    {
+      "id": "C",
+      "name": "综合排序",
+      "traffic": 70,
+      "config": {
+        "sort_by": "hybrid",
+        "weight_rating": 0.4,
+        "weight_sales": 0.3,
+        "weight_distance": 0.3
+      }
+    }
+  ],
+  "start_date": "2026-04-07",
+  "end_date": "2026-04-21",
+  "min_sample_size": 1500,
+  "target_metric": {
+    "primary": "cvr",
+    "threshold": 0.10,
+    "direction": "increase"
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "test_id": "payment_flow_001",
+  "test_name": "支付流程优化测试",
+  "test_type": "payment",
+  "variants": [
+    {
+      "id": "A",
+      "name": "当前流程",
+      "traffic": 80,
+      "config": {
+        "steps": 5,
+        "step_list": [
+          "确认订单",
+          "选择地址",
+          "选择支付",
+          "优惠抵扣",
+          "完成支付"
+        ]
+      }
+    },
+    {
+      "id": "B",
+      "name": "简化流程",
+      "traffic": 20,
+      "config": {
+        "steps": 3,
+        "step_list": [
+          "确认订单(合并地址+支付)",
+          "优惠抵扣",
+          "完成支付"
+        ]
+      }
+    }
+  ],
+  "start_date": "2026-04-07",
+  "end_date": "2026-04-28",
+  "min_sample_size": 2000,
+  "target_metric": {
+    "primary": "payment_success_rate",
+    "threshold": 0.10,
+    "direction": "increase"
+  }
+}

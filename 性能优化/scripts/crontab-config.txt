@@ -1,0 +1,45 @@
+#========================================
+# 性能优化 Crontab 配置
+# 服务器: 192.168.1.5
+# 部署路径: /data/performance/scripts/
+#========================================
+
+# 每周巡检 (每周一执行)
+0 9 * * 1 /data/performance/scripts/weekly-db-slow-query.sh >> /data/performance/logs/cron.log 2>&1
+0 9 * * 1 /data/performance/scripts/weekly-db-index.sh >> /data/performance/logs/cron.log 2>&1
+0 9 * * 1 /data/performance/scripts/weekly-db-tablespace.sh >> /data/performance/logs/cron.log 2>&1
+0 9 * * 1 /data/performance/scripts/weekly-db-connections.sh >> /data/performance/logs/cron.log 2>&1
+0 9 * * 1 /data/performance/scripts/weekly-api-latency.sh >> /data/performance/logs/cron.log 2>&1
+0 9 * * 1 /data/performance/scripts/weekly-api-frequency.sh >> /data/performance/logs/cron.log 2>&1
+0 9 * * 1 /data/performance/scripts/weekly-api-errors.sh >> /data/performance/logs/cron.log 2>&1
+0 9 * * 1 /data/performance/scripts/weekly-api-timeout.sh >> /data/performance/logs/cron.log 2>&1
+0 9 * * 1 /data/performance/scripts/weekly-fe-load-time.sh >> /data/performance/logs/cron.log 2>&1
+0 9 * * 1 /data/performance/scripts/weekly-fe-resource.sh >> /data/performance/logs/cron.log 2>&1
+0 9 * * 1 /data/performance/scripts/weekly-fe-cache.sh >> /data/performance/logs/cron.log 2>&1
+0 9 * * 1 /data/performance/scripts/weekly-redis-hitrate.sh >> /data/performance/logs/cron.log 2>&1
+0 9 * * 1 /data/performance/scripts/weekly-redis-memory.sh >> /data/performance/logs/cron.log 2>&1
+0 9 * * 1 /data/performance/scripts/weekly-redis-expired.sh >> /data/performance/logs/cron.log 2>&1
+
+# 每月深度优化 (每月1日执行)
+0 3 1 * * /data/performance/scripts/monthly-db-optimize.sh >> /data/performance/logs/cron.log 2>&1
+0 4 1 * * /data/performance/scripts/monthly-code-optimize.sh >> /data/performance/logs/cron.log 2>&1
+0 5 1 * * /data/performance/scripts/monthly-arch-optimize.sh >> /data/performance/logs/cron.log 2>&1
+
+# 容量规划 (每月1日执行)
+0 6 1 * * /data/performance/scripts/capacity-resource-predict.sh >> /data/performance/logs/cron.log 2>&1
+0 7 1 * * /data/performance/scripts/capacity-scale-plan.sh >> /data/performance/logs/cron.log 2>&1
+
+# 性能退化检测 (每小时执行)
+0 * * * * /data/performance/scripts/performance-regression.sh >> /data/performance/logs/cron.log 2>&1
+
+# 性能基线 (每季度执行，首次立即执行)
+0 8 1 */3 * /data/performance/scripts/performance-baseline.sh >> /data/performance/logs/cron.log 2>&1
+
+#========================================
+# 安装方法:
+# 1. 上传所有脚本到 /data/performance/scripts/
+# 2. chmod +x /data/performance/scripts/*.sh
+# 3. mkdir -p /data/performance/logs
+# 4. crontab /data/performance/scripts/crontab-config.txt
+# 5. crontab -l  # 验证配置
+#========================================

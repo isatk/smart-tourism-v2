@@ -1,0 +1,45 @@
+{
+  "test_id": "coupon_display_001",
+  "test_name": "优惠券展示测试",
+  "test_type": "ui_display",
+  "variants": [
+    {
+      "id": "A",
+      "name": "顶部横幅",
+      "traffic": 80,
+      "config": {
+        "display_type": "top_banner",
+        "position": "fixed_top",
+        "auto_hide": false
+      }
+    },
+    {
+      "id": "B",
+      "name": "悬浮按钮",
+      "traffic": 10,
+      "config": {
+        "display_type": "floating_button",
+        "position": "right_bottom",
+        "show_badge": true
+      }
+    },
+    {
+      "id": "C",
+      "name": "智能弹窗",
+      "traffic": 10,
+      "config": {
+        "display_type": "popup",
+        "trigger": "first_visit",
+        "show_once": true
+      }
+    }
+  ],
+  "start_date": "2026-04-07",
+  "end_date": "2026-04-21",
+  "min_sample_size": 1000,
+  "target_metric": {
+    "primary": "coupon_use_rate",
+    "threshold": 0.15,
+    "direction": "increase"
+  }
+}

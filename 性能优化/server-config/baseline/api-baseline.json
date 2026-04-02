@@ -1,0 +1,179 @@
+{
+  "baseline_date": "2026-04-02",
+  "version": "1.0.0",
+  "environment": "production",
+  "description": "API性能基线 - 微信小程序智慧旅游综合服务平台",
+  "apis": {
+    "/api/user/login": {
+      "method": "POST",
+      "description": "用户登录",
+      "p50": 45,
+      "p95": 120,
+      "p99": 180,
+      "max": 300,
+      "unit": "ms",
+      "max_error_rate": "0.1%",
+      "qps_estimate": 100
+    },
+    "/api/user/register": {
+      "method": "POST",
+      "description": "用户注册",
+      "p50": 80,
+      "p95": 200,
+      "p99": 350,
+      "max": 500,
+      "unit": "ms",
+      "max_error_rate": "0.2%",
+      "qps_estimate": 20
+    },
+    "/api/user/info": {
+      "method": "GET",
+      "description": "获取用户信息",
+      "p50": 25,
+      "p95": 60,
+      "p99": 100,
+      "max": 150,
+      "unit": "ms",
+      "max_error_rate": "0.1%",
+      "qps_estimate": 150
+    },
+    "/api/product/list": {
+      "method": "GET",
+      "description": "商品列表",
+      "p50": 30,
+      "p95": 80,
+      "p99": 150,
+      "max": 250,
+      "unit": "ms",
+      "max_error_rate": "0.5%",
+      "qps_estimate": 200
+    },
+    "/api/product/detail": {
+      "method": "GET",
+      "description": "商品详情",
+      "p50": 25,
+      "p95": 70,
+      "p99": 120,
+      "max": 200,
+      "unit": "ms",
+      "max_error_rate": "0.1%",
+      "qps_estimate": 180
+    },
+    "/api/order/create": {
+      "method": "POST",
+      "description": "创建订单",
+      "p50": 100,
+      "p95": 250,
+      "p99": 400,
+      "max": 600,
+      "unit": "ms",
+      "max_error_rate": "0.5%",
+      "qps_estimate": 50
+    },
+    "/api/order/list": {
+      "method": "GET",
+      "description": "订单列表",
+      "p50": 55,
+      "p95": 140,
+      "p99": 260,
+      "max": 400,
+      "unit": "ms",
+      "max_error_rate": "0.5%",
+      "qps_estimate": 80
+    },
+    "/api/order/pay": {
+      "method": "POST",
+      "description": "订单支付",
+      "p50": 200,
+      "p95": 500,
+      "p99": 800,
+      "max": 1200,
+      "unit": "ms",
+      "max_error_rate": "1.0%",
+      "qps_estimate": 30
+    },
+    "/api/cart/list": {
+      "method": "GET",
+      "description": "购物车列表",
+      "p50": 20,
+      "p95": 50,
+      "p99": 100,
+      "max": 150,
+      "unit": "ms",
+      "max_error_rate": "0.1%",
+      "qps_estimate": 60
+    },
+    "/api/cart/add": {
+      "method": "POST",
+      "description": "添加购物车",
+      "p50": 30,
+      "p95": 80,
+      "p99": 150,
+      "max": 250,
+      "unit": "ms",
+      "max_error_rate": "0.2%",
+      "qps_estimate": 40
+    },
+    "/api/admin/login": {
+      "method": "POST",
+      "description": "管理员登录",
+      "p50": 45,
+      "p95": 120,
+      "p99": 180,
+      "max": 300,
+      "unit": "ms",
+      "max_error_rate": "0.1%",
+      "qps_estimate": 30
+    },
+    "/api/admin/dashboard": {
+      "method": "GET",
+      "description": "仪表盘数据",
+      "p50": 80,
+      "p95": 200,
+      "p99": 350,
+      "max": 500,
+      "unit": "ms",
+      "max_error_rate": "0.5%",
+      "qps_estimate": 20
+    },
+    "/api/admin/order/list": {
+      "method": "GET",
+      "description": "订单列表(管理)",
+      "p50": 60,
+      "p95": 150,
+      "p99": 280,
+      "max": 400,
+      "unit": "ms",
+      "max_error_rate": "0.5%",
+      "qps_estimate": 40
+    },
+    "/api/admin/product/list": {
+      "method": "GET",
+      "description": "商品列表(管理)",
+      "p50": 50,
+      "p95": 130,
+      "p99": 250,
+      "max": 400,
+      "unit": "ms",
+      "max_error_rate": "0.5%",
+      "qps_estimate": 35
+    },
+    "/api/admin/user/list": {
+      "method": "GET",
+      "description": "用户列表(管理)",
+      "p50": 70,
+      "p95": 180,
+      "p99": 320,
+      "max": 500,
+      "unit": "ms",
+      "max_error_rate": "0.5%",
+      "qps_estimate": 25
+    }
+  },
+  "_metadata": {
+    "采集周期": "7天",
+    "数据来源": "APM监控 + 日志分析",
+    "更新时间": "2026-04-02",
+    "负责人": "ops"
+  }
+}

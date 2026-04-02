@@ -1,0 +1,35 @@
+{
+  "test_id": "detail_layout_001",
+  "test_name": "详情页布局测试",
+  "test_type": "detail_page",
+  "variants": [
+    {
+      "id": "A",
+      "name": "现有布局",
+      "traffic": 70,
+      "config": {
+        "layout_type": "左右分栏",
+        "image_position": "左侧",
+        "info_position": "右侧"
+      }
+    },
+    {
+      "id": "B",
+      "name": "新布局",
+      "traffic": 30,
+      "config": {
+        "layout_type": "上下分栏",
+        "image_position": "顶部",
+        "info_position": "下方卡片"
+      }
+    }
+  ],
+  "start_date": "2026-04-07",
+  "end_date": "2026-04-21",
+  "min_sample_size": 1500,
+  "target_metric": {
+    "primary": "cvr",
+    "threshold": 0.08,
+    "direction": "increase"
+  }
+}

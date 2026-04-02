@@ -1,0 +1,45 @@
+{
+  "test_id": "home_layout_001",
+  "test_name": "首页布局测试",
+  "test_type": "layout",
+  "variants": [
+    {
+      "id": "A",
+      "name": "现有布局",
+      "traffic": 80,
+      "config": {
+        "layout_type": "grid",
+        "show_banner": true,
+        "show_hot": true
+      }
+    },
+    {
+      "id": "B",
+      "name": "卡片式布局",
+      "traffic": 10,
+      "config": {
+        "layout_type": "card",
+        "card_size": "large",
+        "show_banner": true
+      }
+    },
+    {
+      "id": "C",
+      "name": "列表式布局",
+      "traffic": 10,
+      "config": {
+        "layout_type": "list",
+        "compact": true,
+        "show_filter": true
+      }
+    }
+  ],
+  "start_date": "2026-04-07",
+  "end_date": "2026-04-21",
+  "min_sample_size": 1000,
+  "target_metric": {
+    "primary": "ctr",
+    "threshold": 0.10,
+    "direction": "increase"
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "testTime": "2026-04-01T20:55:00+08:00",
+  "environment": "API Automated Testing",
+  "projectPath": "C:\\Users\\Administrator\\tourist-admin\\tourist-app",
+  "apiBaseUrl": "http://49.234.51.136/api",
+  "testResults": {
+    "api": {
+      "login": {
+        "endpoint": "POST /api/user/login",
+        "method": "POST",
+        "params": {"phone": "13800138001", "password": "test123"},
+        "result": "PASS",
+        "responseCode": 0,
+        "data": {"token": "received", "userInfo": "received"}
+      },
+      "attractions": {
+        "endpoint": "GET /api/attractions",
+        "result": "PASS",
+        "total": 40,
+        "pageSize": 3
+      },
+      "hotels": {
+        "endpoint": "GET /api/hotels",
+        "result": "PASS",
+        "total": 33,
+        "pageSize": 3
+      },
+      "restaurants": {
+        "endpoint": "GET /api/restaurants",
+        "result": "PASS",
+        "total": 33,
+        "pageSize": 3
+      },
+      "banners": {
+        "endpoint": "GET /api/banners",
+        "result": "PASS",
+        "total": 3
+      },
+      "orders": {
+        "endpoint": "GET /api/orders",
+        "result": "PASS"
+      },
+      "wechatLogin": {
+        "endpoint": "POST /api/user/wechat-login",
+        "result": "PASS"
+      }
+    },
+    "pages": [
+      {"name": "首页", "path": "pages/index/index", "status": "exists"},
+      {"name": "景点详情", "path": "pages/tickets/tickets", "status": "exists"},
+      {"name": "酒店列表", "path": "pages/hotels/hotels", "status": "exists"},
+      {"name": "餐厅列表", "path": "pages/dining/dining", "status": "exists"},
+      {"name": "个人中心", "path": "pages/profile/profile", "status": "exists"},
+      {"name": "AI对话", "path": "pages/tripstar/tripstar", "status": "exists"},
+      {"name": "登录", "path": "pages/login/login", "status": "exists"}
+    ]
+  },
+  "fixes": [
+    {
+      "date": "2026-04-01",
+      "issue": "API路径错误导致页面空白",
+      "fix": "修改utils/api.js中的API路径匹配服务器接口",
+      "status": "fixed"
+    },
+    {
+      "date": "2026-04-01",
+      "issue": "微信登录api.request.post不存在",
+      "fix": "在api.js中添加request.get/post/put/delete方法",
+      "status": "fixed"
+    }
+  ],
+  "pending": [
+    "微信开发者工具CLI自动化测试",
+    "真机预览测试",
+    "页面截图存档"
+  ]
+}

@@ -1,0 +1,165 @@
+#===============================================
+# 扩容阈值配置
+# 路径: /data/performance/scale-thresholds.yml
+# 用途: 定义资源扩容/缩容的阈值触发条件
+#===============================================
+
+thresholds:
+  #-----------------------------------
+  # CPU阈值
+  #-----------------------------------
+  cpu:
+    warning: 70          # 黄色预警 (百分比)
+    critical: 85        # 红色预警，触发扩容评估
+    max: 90              # 最高水位，禁止扩容，强制限流
+    scale_up_cooldown: 300   # 扩容冷却时间(秒)
+    scale_down_cooldown: 900  # 缩容冷却时间(秒)
+
+  #-----------------------------------
+  # 内存阈值
+  #-----------------------------------
+  memory:
+    warning: 75
+    critical: 85
+    max: 90
+    scale_up_cooldown: 300
+    scale_down_cooldown: 900
+
+  #-----------------------------------
+  # 磁盘阈值
+  #-----------------------------------
+  disk:
+    warning: 70          # 预警阈值
+    critical: 80         # 严重阈值
+    max: 85              # 最高水位，需扩容
+    inode_warning: 80
+    inode_critical: 90
+
+  #-----------------------------------
+  # 数据库连接
+  #-----------------------------------
+  db_connections:
+    warning: 70          # 占最大连接数百分比
+    critical: 85
+    max: 90
+    max_connections: 150  # MySQL max_connections
+    connection_pool_warning: 80
+    connection_pool_critical: 90
+
+  #-----------------------------------
+  # API响应时间 (P99)
+  #-----------------------------------
+  api_latency:
+    warning: 150         # ms, P99超过150ms预警
+    critical: 200        # ms, P99超过200ms严重
+    max: 300             # ms, P99超过300ms触发限流
+    p50_warning: 80
+    p50_critical: 120
+    p95_warning: 120
+    p95_critical: 180
+
+  #-----------------------------------
+  # 错误率
+  #-----------------------------------
+  error_rate:
+    warning: 0.5         # 百分比
+    critical: 1.0
+    max: 2.0             # 超过2%服务不可接受
+
+  #-----------------------------------
+  # 缓存命中率
+  #-----------------------------------
+  cache_hit_rate:
+    warning: 75          # 低于75%预警
+    critical: 65         # 低于65%严重
+    min_acceptable: 60    # 最低可接受值
+
+  #-----------------------------------
+  # QPS/流量
+  #-----------------------------------
+  throughput:
+    warning: 1000         # 当前容量80%
+    critical: 1200        # 当前容量95%
+    max: 1300             # 触发扩容
+
+  #-----------------------------------
+  # 扩容策略
+  #-----------------------------------
+  scaling:
+    enabled: true
+    min_instances: 1
+    max_instances: 10
+    scale_up_threshold: 2   # 连续2个周期超阈值触发扩容
+    scale_down_threshold: 5 # 连续5个周期低于30%触发缩容
+    check_interval: 60       # 检查周期(秒)
+
+  #-----------------------------------
+  # 限流配置
+  #-----------------------------------
+  rate_limit:
+    enabled: true
+    max_requests_per_second: 1000
+    burst_size: 1500
+    error_code: 429
+    fallback_enabled: true
+
+  #-----------------------------------
+  # 告警配置
+  #-----------------------------------
+  alerts:
+    enabled: true
+    channels:
+      - dingtalk
+      - email
+    throttle_minutes: 30  # 同一告警30分钟内不重复发
+
+#-----------------------------------
+# 阶段配置 (基于用户量)
+#-----------------------------------
+scale_phases:
+  phase_0:
+    name: "当前状态"
+    user_threshold: 500
+    config:
+      app_instances: 1
+      app_cpu: 2
+      app_memory: 4
+      db_cpu: 2
+      db_memory: 4
+      redis_memory: 2
+
+  phase_1:
+    name: "小型规模"
+    user_threshold: 1000
+    config:
+      app_instances: 2
+      app_cpu: 2
+      app_memory: 4
+      db_cpu: 4
+      db_memory: 8
+      redis_memory: 4
+
+  phase_2:
+    name: "中型规模"
+    user_threshold: 10000
+    config:
+      app_instances: 4
+      app_cpu: 4
+      app_memory: 8
+      db_cpu: 4
+      db_memory: 8
+      redis_memory: 8
+      redis_cluster: true
+
+  phase_3:
+    name: "大型规模"
+    user_threshold: 50000
+    config:
+      app_instances: 8
+      app_cpu: 4
+      app_memory: 8
+      db_cpu: 8
+      db_memory: 16
+      redis_memory: 16
+      redis_cluster: true
+      cdn_enabled: true

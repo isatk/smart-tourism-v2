@@ -1,7 +1,12 @@
 {
   "description": "智慧旅游小程序",
   "packOptions": {
-    "ignore": [],
+    "ignore": [
+      {
+        "type": "folder",
+        "value": "minitest/"
+      }
+    ],
     "include": []
   },
   "setting": {
@@ -56,5 +61,6 @@
   },
   "simulatorPluginLibVersion": {},
   "cloudfunctionRoot": "./cloudfunctions/",
-  "cloud": true
+  "cloud": true,
+  "testRoot": "minitest/"
 }

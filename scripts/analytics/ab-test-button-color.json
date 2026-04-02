@@ -1,0 +1,42 @@
+{
+  "test_id": "button_color_001",
+  "test_name": "按钮颜色测试",
+  "test_type": "ui_element",
+  "variants": [
+    {
+      "id": "A",
+      "name": "绿色按钮",
+      "traffic": 80,
+      "config": {
+        "primary_color": "#07C160",
+        "cta_text": "立即预订"
+      }
+    },
+    {
+      "id": "B",
+      "name": "橙色按钮",
+      "traffic": 10,
+      "config": {
+        "primary_color": "#FF6B00",
+        "cta_text": "立即预订"
+      }
+    },
+    {
+      "id": "C",
+      "name": "蓝色按钮",
+      "traffic": 10,
+      "config": {
+        "primary_color": "#1677FF",
+        "cta_text": "立即预订"
+      }
+    }
+  ],
+  "start_date": "2026-04-07",
+  "end_date": "2026-04-14",
+  "min_sample_size": 1000,
+  "target_metric": {
+    "primary": "ctr",
+    "threshold": 0.08,
+    "direction": "increase"
+  }
+}

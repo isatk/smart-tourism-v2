@@ -1,0 +1,50 @@
+{
+  "test_id": "pricing_001",
+  "test_name": "定价策略测试",
+  "test_type": "pricing",
+  "variants": [
+    {
+      "id": "A",
+      "name": "固定价格",
+      "traffic": 80,
+      "config": {
+        "pricing_type": "fixed",
+        "discount": false
+      }
+    },
+    {
+      "id": "B",
+      "name": "动态定价",
+      "traffic": 20,
+      "config": {
+        "pricing_type": "dynamic",
+        "rules": {
+          "peak_hours": {
+            "time_range": "10:00-14:00",
+            "markup": 1.15
+          },
+          "off_peak": {
+            "time_range": "14:00-18:00",
+            "markup": 0.95
+          },
+          "low_stock": {
+            "threshold": 20,
+            "markup": 1.10
+          },
+          "early_bird": {
+            "days_before": 7,
+            "discount": 0.85
+          }
+        }
+      }
+    }
+  ],
+  "start_date": "2026-04-07",
+  "end_date": "2026-05-05",
+  "min_sample_size": 3000,
+  "target_metric": {
+    "primary": "gmv",
+    "threshold": 0.10,
+    "direction": "increase"
+  }
+}
